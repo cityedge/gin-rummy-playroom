@@ -47,6 +47,28 @@ const server=http.createServer(async(req,res)=>{
       if(offline)assert.ok(requests.every(url=>/^(file:|data:)/.test(url)));
       assert.equal(await page.locator('.invitation').count(),4);
       assert.equal(await page.locator('.offer').count(),3);
+      // The paper and both labels share one transform. Only the background is filtered.
+      const sheet=page.locator('#rankingSheet');
+      const checkSheet=async(angle,scale)=>{
+        assert.match(await sheet.innerText(),/ランキング戦\s*あなた\s*33位/);
+        const state=await sheet.evaluate(async el=>{
+          await Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished));
+          const css=getComputedStyle(el), matrix=new DOMMatrix(css.transform);
+          return {
+            angle:Math.round(Math.atan2(matrix.b,matrix.a)*180/Math.PI),
+            scale:Math.round(Math.hypot(matrix.a,matrix.b)*100)/100,
+            filter:css.filter, paper:getComputedStyle(el,'::before').transform,
+            labels:[...el.children].every(node=>getComputedStyle(node).transform==='none' &&
+              node.checkVisibility({opacityProperty:true,visibilityProperty:true}))
+          };
+        });
+        assert.deepEqual(state,{angle,scale,filter:'none',paper:'none',labels:true});
+      };
+      await checkSheet(-6,1);
+      await sheet.hover();
+      await checkSheet(-2,1.04);
+      await page.mouse.move(0,0);
+      await checkSheet(-6,1);
       await page.click('#recordsBtn');
       assert.equal(await page.locator('[data-dot]').count(),32);
       assert.match(await page.innerText('.mapKey'),/ノック率/);

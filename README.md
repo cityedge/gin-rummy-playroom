@@ -1,4 +1,4 @@
-# Gin Rummy Playroom v1.0.0
+# Gin Rummy Playroom v1.0.1
 
 [English](README.en.md) · [遊び方と得点](docs/PLAY.md) · [32人のキャラクターシート](CHARACTER_SHEETS.md)
 
@@ -13,9 +13,9 @@
 
 ## 遊び始める
 
-GitHub Pages で遊ぶ場合は公開サイトのトップを開くだけです。手元で遊ぶ場合は次の手順で始められます。
+[GitHub Pages](https://cityedge.github.io/gin-rummy-playroom/) で遊ぶ場合は公開サイトのトップを開くだけです。手元で遊ぶ場合は次の手順で始められます。
 
-1. GitHub の **Releases** で `gin-rummy-playroom-v1.0.0.zip` をダウンロードして展開します。開発中の最新版は **Code → Download ZIP** から取得できます。
+1. GitHub の [**Releases**](https://github.com/cityedge/gin-rummy-playroom/releases/tag/v1.0.1) で `gin-rummy-playroom-v1.0.1.zip` をダウンロードして展開します。開発中の最新版は **Code → Download ZIP** から取得できます。
 2. 展開したフォルダーの **`index.html`** をブラウザーで開きます。自動的に同梱の `dist/gin_rummy.html` が開きます。
 3. 部屋で写真を押すと内容と戦績が、名前を押すと打ち筋が読めます。「対戦する」で最初から、「引き受ける」で勝負の途中から遊べます。リストからも詳細を確認して再挑戦できます。
 

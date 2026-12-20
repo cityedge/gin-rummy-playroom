@@ -2,10 +2,15 @@
 .roomBody { position:relative }
 #rankingSheet {
   position:absolute; z-index:1; top:4em; right:calc(93% + .65em); width:9.6em; aspect-ratio:1.22;
-  background:url(../../assets/daida/standings.png) center/100% 100% no-repeat;
-  transform:rotate(-6deg); filter:drop-shadow(0 .4em .34em #000a);
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding-top:.58em; color:#48250e; transition:transform .2s;
+  padding-top:.58em; color:#48250e;
+  /* Keep one small composited sheet at rest and in motion. Only the paper casts a shadow. */
+  will-change:transform; transform:rotate(-6deg); transition:transform .2s;
+}
+#rankingSheet::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:url(../../assets/daida/standings.png) center/100% 100% no-repeat;
+  filter:drop-shadow(0 .4em .34em #000a);
 }
 #rankingSheet b { font:800 1.16em/1.65 var(--mincho); border-bottom:3px double #784a28 }
 #rankingSheet span { font:700 .92em/1.83 var(--mincho) }

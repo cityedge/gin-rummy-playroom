@@ -1,8 +1,8 @@
-# Gin Rummy Playroom v1.0.0 の公開手順
+# Gin Rummy Playroom v1.0.1 の公開手順
 
 [README](../README.md) · [開発ガイド](DEVELOPMENT.md)
 
-初公開版のタグは `v1.0.0`、リポジトリ名の例は `gin-rummy-playroom` です。
+この版のタグは `v1.0.1`、リポジトリ名の例は `gin-rummy-playroom` です。
 
 ## 公開ファイルを作る
 
@@ -39,6 +39,6 @@ npm run release
 
 ## Releaseを作る
 
-2組のアップロードを終えたコミットにタグ `v1.0.0` を付け、タイトルを **Gin Rummy Playroom v1.0.0** とします。`output/github-upload/gin-rummy-playroom-v1.0.0.zip` を添付します。公開前に展開して `index.html` を直接開き、オフラインで遊べることを確認してください。
+2組のアップロードを終えたコミットにタグ `v1.0.1` を付け、タイトルを **Gin Rummy Playroom v1.0.1** とします。`output/github-upload/gin-rummy-playroom-v1.0.1.zip` を添付します。公開前に展開して `index.html` を直接開き、オフラインで遊べることを確認してください。
 
 次の版では `package.json`、`package-lock.json`、`index.html` のタイトルと部屋の表記、日英README、この手順の版番号をそろえます。新しいモジュールや画像を追加したときは公開用スクリプトのファイル一覧も更新し、ZIPを空の場所に展開してビルドとテストを再確認します。

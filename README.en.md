@@ -1,4 +1,4 @@
-# Gin Rummy Playroom v1.0.0
+# Gin Rummy Playroom v1.0.1
 
 [日本語](README.md) · [Meet the cast (Japanese)](CHARACTER_SHEETS.md)
 
@@ -11,7 +11,7 @@ Sota leads 96–31. He’s just picked up the ace of clubs from Yukino’s disca
 
 ## Play online or offline
 
-Open the published GitHub Pages site, or download `gin-rummy-playroom-v1.0.0.zip` from **Releases**. For the current branch, use **Code → Download ZIP**. Extract the archive and open **`index.html`** in a browser. It opens the bundled **`dist/gin_rummy.html`** when launched locally. Select **EN** to switch to English.
+Open [the game on GitHub Pages](https://cityedge.github.io/gin-rummy-playroom/), or download `gin-rummy-playroom-v1.0.1.zip` from [**Releases**](https://github.com/cityedge/gin-rummy-playroom/releases/tag/v1.0.1). For the current branch, use **Code → Download ZIP**. Extract the archive and open **`index.html`** in a browser. It opens the bundled **`dist/gin_rummy.html`** when launched locally. Select **EN** to switch to English.
 
 To download just one file, visit [gin_rummy.html](dist/gin_rummy.html) and choose **Download raw file**.
 
