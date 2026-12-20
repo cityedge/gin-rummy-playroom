@@ -1,0 +1,420 @@
+/* Embedded panoramas exceed the custom-property size limit in Chromium. */
+[data-pair="0"] .clientArt,#scene[data-pair="0"]::before,#scene[data-pair="0"]::after { background-image:url(../../assets/daida/club.png) }
+[data-pair="1"] .clientArt,#scene[data-pair="1"]::before,#scene[data-pair="1"]::after { background-image:url(../../assets/daida/chiyo.png) }
+[data-pair="2"] .clientArt,#scene[data-pair="2"]::before,#scene[data-pair="2"]::after { background-image:url(../../assets/daida/tsubaki.png) }
+#ginApp.inRoom { min-height:100dvh; height:auto; grid-template-rows:max(44px,4.65dvh) 1fr }
+#ginApp:not(.inRoom) :is(#lounge,#rivalsBtn,#collectionBtn),
+.inRoom> :is(#scene,.scores,#playTable,footer),
+.inRoom nav :is(label,#leaveBtn,#restartBtn,#historyBtn) { display:none }
+#lounge {
+  font-size:clamp(12px,min(1.6vw,2.6dvh),32px); text-shadow:0 2px 7px #000;
+  display:grid; place-items:center; padding:2.4dvh 0;
+}
+#lounge,.regular #scene.castScene {
+  background:radial-gradient(ellipse at 50% 3%,#020909eb,transparent 65%),linear-gradient(#040b0b3b,#0314144d),url(../../assets/daida/room.png) center/cover;
+}
+.roomBody { width:min(94vw,144dvh,1800px); text-align:center; display:flex; flex-direction:column; align-items:center }
+.clubHeading { width:100%; display:grid; justify-items:center; align-items:center; position:relative }
+.clubHeading h2 {
+  font:600 2.36em/1.22 var(--mincho); display:flex; gap:.62em; align-items:center;
+  color:#fff1d2; letter-spacing:.06em;
+}
+.clubHeading h2::before,.clubHeading h2::after {
+  content:""; width:3.8em; height:.15em;
+  background:linear-gradient(90deg,transparent,#ebc76b) bottom/100% 1.5px no-repeat,linear-gradient(90deg,transparent,#ebc76b) top right/58% 2px no-repeat;
+}
+.clubHeading h2::after { transform:rotate(180deg) }
+.clubHeading button { position:absolute; right:2.1%; display:flex; gap:1.26em; font:600 1em/1.4 var(--mincho); letter-spacing:.04em; text-shadow:0 2px 5px black }
+.clubHeading button:hover,.guestName:hover { color:var(--gold) }
+#jobHeading { margin:.95em 0 .65em }
+#jobTitle { font-size:2.15em }
+#lounge:not(.listing) { font-size:min(1.25vw,2.02dvh,26px); padding:1.6dvh 0 3dvh }
+#lounge:not(.listing) .roomBody { width:min(95vw,152dvh,1950px) }
+#invites,#offers,#entries { display:grid; gap:1.1%; width:100%; grid-template-columns:repeat(3,minmax(0,1fr)) }
+#invites { width:86%; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.35%; margin-top:.76em }
+#matchProgress { right:5% }
+.offer,.invitation,.slot {
+  display:grid; position:relative; color:var(--paper); min-width:0;
+  border-radius:.73em; border:2px solid #e3b255;
+  background:radial-gradient(ellipse at 50% 30%,#10372b,#061912 70%,#040d0b);
+  box-shadow:inset 0 0 0 2px #674313,0 9px 16px #000a;
+  transition:transform .18s,box-shadow .18s;
+}
+.invitation::after,.offer::after,.cleared::after {
+  content:""; border-radius:.49em; position:absolute; pointer-events:none; inset:.29em;
+  border:1px solid #e8b55c; box-shadow:0 0 0 .12em #060d0a,0 0 0 .15em #b48038;
+}
+.invitation::before,.offer::before,.cleared::before {
+  content:""; position:absolute; pointer-events:none; inset:.38em; z-index:1;
+  --rays:repeating-conic-gradient(from 0deg,#eac16c 0deg 3deg,transparent 3deg 15deg);
+  background:var(--rays) top left/1.04em 1.04em no-repeat,var(--rays) top right/1.04em 1.04em no-repeat,
+    var(--rays) bottom left/1.04em 1.04em no-repeat,var(--rays) bottom right/1.04em 1.04em no-repeat;
+  mask:radial-gradient(circle at top left,#000 1.18em,transparent 1.2em),radial-gradient(circle at top right,#000 1.18em,transparent 1.2em),
+    radial-gradient(circle at bottom left,#000 1.18em,transparent 1.2em),radial-gradient(circle at bottom right,#000 1.18em,transparent 1.2em);
+}
+.offer:hover,.invitation:hover,.slot:not(:disabled):hover { transform:translateY(-.15em); box-shadow:0 0 0 1px #f4d38e,0 2px 22px #eeb45c77 }
+.invitation,.offer { cursor:pointer; font-weight:600; align-self:center }
+.invitation { aspect-ratio:.665; grid-template-rows:minmax(0,1fr) 2.55em 3.91em 2.65em; padding:.48em .48em 1.12em }
+.invitation>*:not(.headshot) { margin-inline:5.6% }
+.headshot { position:relative; border-bottom:1px solid var(--line); overflow:hidden; border-radius:.38em .38em 0 0 }
+.headshot .portraitCrop { position:absolute; inset:0 }
+.headshot .portraitCrop .character-portrait { width:102%; transform:translateY(4%) }
+.headshot small,.pairArt small { position:absolute; top:0; left:0; width:100%; padding:.15em 0 .6em; text-align:center; font-size:.82em; color:var(--gold); background:linear-gradient(#070906f2,#07090686,transparent); text-shadow:0 1px 4px #000 }
+.guestName { font-size:1.56em; letter-spacing:.08em; border-bottom:1px solid #bea764bd }
+.invitation p { display:grid; align-items:center; letter-spacing:.025em; line-height:1.26; text-wrap:balance; word-break:auto-phrase; padding-bottom:.15em }
+.invitation p:lang(en) { font-weight:400; letter-spacing:0 }
+.invitation .take { font-size:1.36em; letter-spacing:.05em }
+.offer { aspect-ratio:2.06; grid-template-columns:50% minmax(0,1fr); padding:.98em }
+.pairArt { position:relative; display:flex; gap:.2em; min-width:0 }
+.pairArt .portraitCrop { flex:1; position:relative; border:1px solid var(--line); border-radius:.46em }
+.pairArt .portraitCrop .character-portrait { width:162%; position:absolute; top:50%; transform:translateY(-47%) }
+.offerInfo { display:grid; grid-template-columns:minmax(0,1fr); padding-left:.74em; grid-template-rows:1fr 1fr 1fr 1.05fr 1.15fr; align-items:center; text-align:left }
+.offerInfo b { font-size:1.14em; line-height:1.13; text-wrap:balance }
+.offer[data-id=granny] b { font-size:1em }
+.offerInfo b:lang(en) { font-size:1.14em; letter-spacing:0 }
+.duel { display:flex; gap:.27em; white-space:nowrap; align-items:center; font-size:.98em; border-block:1px solid #a59059; height:100% }
+.duel button { padding-block:.18em }
+.currentScore,.goal { font-size:.75em; white-space:nowrap; align-self:stretch; display:flex; align-items:center }
+.currentScore strong { font:normal 1.54em/1 Georgia,serif; color:var(--gold); font-variant-numeric:lining-nums tabular-nums }
+.goal { border-top:1px solid #a59059; padding-bottom:.21em }
+.take {
+  min-width:0;
+  background:linear-gradient(115deg,#bf8d34,#ffdc85 51%,#b58029); color:#211605; border:1px solid #ffe19b;
+  align-self:stretch; border-radius:.48em; display:grid; place-items:center; font-size:1.14em;
+  box-shadow:inset 0 2px 4px #fff6,0 3px 5px #0005;
+}
+.take:hover { filter:brightness(1.09) }
+.headshot,.pairArt { min-height:0 }
+#seatPreview {
+  width:min(94vw,32em); max-width:96vw; max-height:94dvh; padding:0;
+  font-size:clamp(14px,2.1dvh,18px); background:linear-gradient(155deg,#17382f,#0b1e19 70%);
+}
+#seatPreview[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; overflow:hidden }
+.previewHead,.previewActions,.previewRecord { display:flex; align-items:center; justify-content:space-between; gap:.65em }
+.previewHead,.previewActions { padding:.85em 1.35em; background:#0003 }
+.previewHead { border-bottom:1px solid #be9f6359 }
+.previewHead small { color:#e5d4b2; letter-spacing:.08em }
+.previewHead h2 { font-size:1.58em; line-height:1.3 }
+#previewClose { font:normal 1.7em/1.6 system-ui,sans-serif; min-width:1.6em }
+#previewBody { padding:1.2em 1.35em; overflow:auto; overscroll-behavior:contain }
+.previewPair,.previewRival { display:grid; gap:1em; align-items:center; grid-template-columns:1fr auto 1fr }
+.previewPair { text-align:center; color:#e9dec4 }
+.previewPerson { display:grid; justify-items:center; gap:.1em; color:var(--paper); min-width:0 }
+#seatPreview .previewPerson:hover,#previewGoal:hover { box-shadow:none; color:var(--gold) }
+.previewPerson .portraitCrop { width:min(100%,7.6em); aspect-ratio:1; border:1px solid var(--line); border-radius:.5em; margin-bottom:.3em }
+.previewPerson>span:not(.portraitCrop) { font-size:.86em; color:#d5c6a8 }
+.previewPerson b { font:700 1.22em/1.35 var(--mincho); text-decoration:underline #b49959aa; text-underline-offset:.2em }
+.previewRival { grid-template-columns:29% 1fr }
+.previewRival p { margin:.5em 0 0 }
+.previewPair strong { display:block; color:var(--gold); font:normal 2.2em/1.4 Georgia,serif; white-space:nowrap }
+#previewGoal { display:block; margin:1.05em auto 0; color:var(--gold); font:700 1.18em/1.5 var(--mincho); text-decoration:underline dotted; text-underline-offset:.25em }
+#previewGoal span { display:inline-grid; place-items:center; width:1.35em; border:1px solid currentColor; border-radius:50%; font:700 .82em/1.22 system-ui }
+.previewRecord { margin-top:1.1em; padding:.66em .85em; background:#0003; border-block:1px solid #be9f6366; flex-wrap:wrap }
+.previewRecord strong { font:700 1.3em Georgia,serif; margin-left:.22em; color:var(--gold) }
+.previewActions { border-top:1px solid #be9f6359 }
+.previewActions button { flex:1; padding:.65em .15em; border:1px solid var(--line); border-radius:.42em; font:700 1.08em/1.35 var(--mincho) }
+@media (max-width:440px), (max-height:600px) {
+  .previewHead,.previewActions,#previewBody { padding:.7em .85em }
+  .previewHead h2 { font-size:1.33em }
+  .previewPair { gap:.45em }
+  .previewPair strong { font-size:1.68em }
+  .previewPerson .portraitCrop { width:min(100%,6.3em) }
+  .previewRecord { font-size:.92em; padding:.6em .4em }
+}
+@media (min-width:560px) and (max-height:490px) {
+  #seatPreview { width:min(94vw,46em); font-size:13px }
+  .previewHead,.previewActions,#previewBody { padding:.45em .95em }
+  .previewHead>div { display:flex; gap:1em; align-items:baseline }
+  .previewHead small { font-size:1em }
+  .previewPerson { grid-template-columns:auto 1fr; align-items:center }
+  .previewPerson .portraitCrop { grid-row:span 2; width:4.8em; margin:0 }
+  .previewPerson span { align-self:end }
+  .previewPerson b { align-self:start }
+  .previewPerson .portraitCrop { align-self:center }
+  .previewRival { grid-template-columns:28% 1fr }
+  #previewGoal,.previewRecord { margin-top:.55em }
+  #previewBody p { margin:.45em 0 }
+}
+#progress { display:flex; align-items:center; font-size:1.05em; letter-spacing:.05em; text-shadow:0 2px 4px #000 }
+#progress span { padding-inline:1.5em; line-height:1.2 }
+#progress span+span { border-left:1px solid var(--gold) }
+
+.listing #progress { order:1; margin-top:.6em }
+#entries { order:2; row-gap:.84em; margin-bottom:0 }
+.listing #subtitle { order:3; font:500 .76em/1.5 system-ui,sans-serif; margin-top:1em; color:#eee0c8 }
+.slot { aspect-ratio:2.26; border-width:1px; place-items:center; font-size:1.1em; overflow:hidden; text-shadow:0 2px 4px #000 }
+.slot:disabled { color:#e3bf73; background:radial-gradient(ellipse at center,#092d23fa,#041712fc); box-shadow:0 5px 10px #0007 }
+.revealed { font-size:1.3em; letter-spacing:.06em; color:#bdb8af; background:linear-gradient(130deg,#333536,#16191bf5); border-color:#969085; box-shadow:0 4px 8px #0008 }
+.cleared { grid-template-columns:42% 58%; border-width:2px; box-shadow:0 0 9px #ffcb6c8c; font-size:1em }
+.clientArt { width:100%; height:100%; background-position:7% 61%; background-size:460% auto; mask:linear-gradient(90deg,#000 80%,transparent) }
+.best { width:93%; padding-right:.38em; display:grid; gap:.35em; color:var(--gold); line-height:1.25 }
+.best b { border-block:1px solid #907a4b; padding:.42em 0; font-size:1.04em; color:var(--paper); text-wrap:balance }
+.cleared[data-id=granny] .best b { font-size:.83em; white-space:nowrap }
+.cleared[data-id=granny] .best b:lang(en) { font-size:1em }
+.best span { font:normal .69em/1.3 Georgia,serif }
+.best strong { font-size:1.38em }
+#storageNotice { position:fixed; z-index:8; left:50%; top:5.25%; transform:translateX(-50%); background:#4d2819; color:#ffdfad; padding:.24em .8em; font:500 .8rem/1.5 system-ui; width:max-content; max-width:95%; pointer-events:none }
+#requestGoal { color:var(--gold) }
+#roundLabel { flex-basis:35%; flex-direction:column; gap:.22em; font-size:.78em; line-height:1.1 }
+#roundLabel b { font-size:1.1em }
+#result .record { display:grid; gap:.25em; border-bottom:1px solid #a6936266; padding-block:.65em; color:var(--gold) }
+#result .record small { font-size:.87em }
+#result strong { white-space:nowrap }
+#dialog .dialogActions { gap:.5em }
+#dialog .dialogActions button { font-size:.85rem }
+#dialogTitle { font-size:1.22rem }
+@media (max-aspect-ratio: 13/10) {
+  .roomBody { width:94vw }
+  #lounge { font-size:1.76vw }
+}
+@media (min-width:901px) and (max-height:600px) {
+  #lounge:not(.listing) { font-size:12px }
+  #lounge:not(.listing) .roomBody { width:900px }
+}
+@media (max-width:900px) and (min-width:640px) {
+  #lounge:not(.listing) { font-size:clamp(12px,1.72vw,15px); padding:1.4em 0 }
+  #lounge:not(.listing) .roomBody { width:96vw }
+  #invites { width:100%; gap:1% }
+  .clubHeading h2,#jobTitle { font-size:1.86em }
+  #matchProgress { right:1% }
+  .clubHeading h2::before,.clubHeading h2::after { width:2em }
+  .clubHeading button { font-size:.93em; letter-spacing:0; gap:.72em }
+  .invitation { aspect-ratio:.62; grid-template-rows:minmax(0,1fr) 2.18em 3.9em 2.42em; padding-bottom:.88em }
+  .guestName { font-size:1.34em }
+  .invitation p { font-size:.92em }
+  .invitation .take { font-size:1.12em }
+  .offer { aspect-ratio:.93; grid-template-columns:100%; grid-template-rows:minmax(0,1fr) auto; padding:.8em }
+  .pairArt .portraitCrop .character-portrait { width:110% }
+  .offerInfo { padding:.24em .45em 0; text-align:center; grid-template-rows:1.8em 1.65em 1.6em 1.85em 2.3em }
+  .duel,.currentScore,.goal { justify-content:center; font-size:.91em }
+  .duel button { padding:0 }
+  .take { font-size:1.03em }
+}
+@media (max-width:639px) {
+  #lounge:not(.listing) { font-size:clamp(12px,3.55vw,21px); padding:1.08em 0 1.8em; background-position:60% top }
+  #lounge:not(.listing) .roomBody { width:min(94vw,29em) }
+  .clubHeading h2,#jobTitle { font-size:1.62em; gap:.35em }
+  .clubHeading h2::before,.clubHeading h2::after { width:2.5em }
+  .clubHeading button { position:static; margin-top:.25em; font-size:.94em }
+  #invites { width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65em }
+  .invitation { grid-template-rows:minmax(0,1fr) 2.22em 3.36em 2.48em; padding-bottom:.91em; aspect-ratio:.69 }
+  .guestName { font-size:1.32em }
+  .invitation p { font-size:.93em; letter-spacing:0; line-height:1.15; padding:0 }
+  .invitation .take { font-size:1.14em }
+  #offers { grid-template-columns:1fr; gap:.74em }
+  .offer { aspect-ratio:2.24; grid-template-columns:46% minmax(0,1fr); padding:.85em }
+  .offerInfo { padding-left:.65em }
+  .goal,.currentScore { font-size:.85em }
+  .offerInfo b,.offerInfo b:lang(en) { font-size:1.3em }
+  .offer[data-id=granny] b { font-size:1.19em }
+  #ginApp.inRoom nav { font-size:clamp(11px,3.1vw,16px); letter-spacing:0 }
+  #ginApp.inRoom nav button { padding-inline:1.07vw }
+  #ginApp.inRoom h1 { font-size:clamp(12px,3.68vw,21px); white-space:nowrap }
+  #ginApp.inRoom header { padding-inline:1.35vw }
+}
+@media (max-width:510px) {
+  #ginApp.inRoom h1 svg { display:none }
+  #ginApp.inRoom h1 { letter-spacing:0 }
+  .clubHeading h2:lang(en) { font-size:1.45em }
+  #jobTitle:lang(en) { font-size:1.45em }
+  .invitation p:lang(en) { font-size:.9em; line-height:1.15 }
+}
+@media (max-width:365px) {
+  #ginApp.inRoom h1 { display:none }
+  #ginApp.inRoom nav { width:100%; justify-content:space-around }
+  #ginApp.inRoom nav button:first-child::before { display:none }
+}
+@media (max-width:760px), (max-aspect-ratio: 4/5) {
+  #lounge { font-size:clamp(13px,3.75vw,23px); background-position:60% top }
+  .listing #subtitle { font-size:.87em; letter-spacing:0 }
+  #entries { margin:1.1em 0; max-width:32em }
+  #progress { font-size:.99em }
+  #progress span { padding-inline:.8em }
+  #entries { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55em }
+  .slot { aspect-ratio:1.63; font-size:.94em; border-radius:.55em }
+  .cleared { grid-template-columns:29% 71%; font-size:.82em; line-height:1.1 }
+  .clientArt { background-size:756% auto; background-position:13% 55% }
+  .best { padding-right:0; gap:.2em }
+  .best b { font-size:.99em }
+  .best span { font-size:.72em }
+  .best strong { display:block }
+  .cleared::before { display:none }
+  nav button,nav label { padding-inline:1.35vw }
+  #ginApp:not(.inRoom) header h1 svg { display:none }
+  #ginApp:not(.inRoom) header h1 { font-size:1.05rem }
+  #roundLabel { font-size:.85em; gap:.1em; flex-basis:38%; white-space:normal; text-wrap:balance }
+  #roundLabel b { font-size:1em }
+  #roundLabel :lang(en) { font-size:.96em }
+  #ginApp:not(.inRoom) :lang(en) #title { font-size:.92em }
+}
+@media (max-width:385px) {
+  #ginApp:not(.inRoom) #title { display:none }
+  #ginApp:not(.inRoom) header { justify-content:center }
+  #ginApp:not(.inRoom) nav button { padding-inline:2vw }
+}
+@media (max-height:580px) and (min-aspect-ratio: 13/10) and (max-width:760px) {
+  #ginApp.inRoom { grid-template-rows:32px 1fr }
+  #lounge { font-size:clamp(10px,2.8dvh,13px); padding:1dvh 0 }
+  #entries { max-width:none; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6em; margin:.8em 0 }
+  .roomBody { width:min(96vw,157dvh) }
+  #entries .slot { aspect-ratio:2.32 }
+  .cleared { grid-template-columns:35% 65%; font-size:.98em }
+  .clientArt { background-size:490% auto; background-position:8% 55% }
+  .best strong { display:inline }
+  .listing #subtitle { margin-top:0 }
+}
+@media (max-height:580px) and (min-aspect-ratio: 13/10) {
+  #roundLabel { flex-direction:row; flex-basis:43%; gap:.5em }
+}
+@media (prefers-reduced-motion:reduce) { .offer,.invitation,.slot { transition:none } }
+
+/* A fixed 6:7 window on the original portrait sheet keeps its printed IDs out. */
+.character-portrait { display:block; width:100%; aspect-ratio:6/7; flex:none; background:url(../../assets/characters/cast-v1.png) no-repeat; background-size:800% 457.142857% }
+.portraitCrop { display:flex; overflow:hidden; justify-content:center; align-items:center; min-height:0 }
+.portraitCrop .character-portrait { width:110% }
+.reverse .clientArt { background-position:93% 61% }
+#scene.reverse::before,#scene.reverse::after { transform:scaleX(-1) }
+.clientArt { position:relative }
+.clientArt .portraitCrop { position:absolute; inset:0; background:#282828 }
+.clientArt .character-portrait { width:116% }
+.duel button,#youName,#aiName { text-decoration:underline; text-decoration-color:#d8b46592; text-underline-offset:.25em; position:relative; z-index:2 }
+.duel button:hover,#youName:hover,#aiName:hover { color:var(--gold) }
+.listing .slot.revealed { padding:.25em .55em; text-wrap:balance }
+#portraits { display:none }
+#scene.castScene { overflow:hidden; background:radial-gradient(ellipse at 50% 10%,#192922,#080f0c 65%) }
+#scene.castScene::before,#scene.castScene::after { display:none }
+#scene.castScene #portraits { display:flex; position:absolute; inset:0; justify-content:space-between }
+#portraits .portraitCrop { width:31%; position:relative; mask:linear-gradient(90deg,#000 64%,transparent 100%) }
+#portraits .portraitCrop+.portraitCrop { mask:linear-gradient(-90deg,#000 64%,transparent 100%) }
+#portraits .character-portrait { width:104%; position:absolute; top:50%; transform:translateY(-46%) }
+#scene.castScene .exchange { width:45%; padding-left:2vw; font-size:min(1.94vw,3.2dvh); gap:1.2dvh; text-wrap:pretty }
+#scene.castScene:lang(en) .exchange { font-size:min(1.78vw,3.15dvh) }
+.listing #entries { max-height:62dvh; overflow:auto; padding:.55em; margin-top:1.6dvh; overscroll-behavior:contain; scrollbar-color:#bb9b60 #0c1c17 }
+.listing .slot { width:100%; min-width:0 }
+.listing .slot:focus-visible { outline-offset:-4px }
+.listing .slot .best { font-size:.94em }
+.listing .best b { overflow-wrap:anywhere }
+.listing .rival:not(:disabled) { grid-template-columns:38% 62%; padding:0; font-size:1em; letter-spacing:0 }
+.rival.revealed .clientArt { filter:grayscale(1) }
+.rival.revealed .best,.rival.revealed .best b { color:#d1d1d1; border-color:#777 }
+.rival .best { gap:.22em }
+.rival .best b { padding:.17em 0 }
+.rival .best span { font-family:var(--mincho); font-size:.8em }
+@media (min-width:901px) {
+  .rivalList #entries { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .listing .rival { aspect-ratio:1.74 }
+  .rival .clientArt .character-portrait { width:135% }
+}
+@media (max-width:900px) {
+  .listing .rival:not(:disabled) { aspect-ratio:1.63; font-size:.81em }
+  .rival .best strong { display:inline }
+}
+.regular #youName { text-decoration:none; color:var(--paper) }
+.regular #scene.castScene #portraits { justify-content:flex-end; background:linear-gradient(90deg,#02060680,#030d0ce8 25%,#020c0de8 76%,#090c0e) }
+.regular #portraits .portraitCrop { width:min(34%,38dvh); mask:linear-gradient(-90deg,#000 65%,transparent) }
+.regular #scene.castScene .exchange { margin-right:18%; width:53%; padding:0 }
+.regular .exchange>div+div { display:none }
+.regular #speaker0 { margin-bottom:.45em; font-size:.83em }
+@media (max-aspect-ratio:1/1), (max-width:720px) and (min-height:581px) {
+  .regular #scene.castScene #portraits { height:74%; justify-content:center }
+  .regular #portraits .portraitCrop { width:min(100%,27dvh); mask:linear-gradient(90deg,transparent,#000 15% 85%,transparent) }
+  .regular #scene.castScene .exchange { width:100%; margin:0; padding:0 3vw; grid-template-rows:1fr; height:31%; font-size:clamp(13px,3.8vw,2.34dvh) }
+  .regular #speaker0 { margin:0 }
+  .regular #scene.castScene { box-shadow:inset 0 -11dvh 3dvh #070e0e }
+}
+
+/* Character sheet */
+body:has(#castDialog[open]) { overflow:hidden }
+#castDialog {
+  --rule:1px solid #b59960b8;
+  width:min(91vw,147dvh,1500px); height:min(95dvh,75vw,1060px); max-height:96dvh;
+  padding:0 2vw 1.6dvh; border-radius:1em; border-color:#e1c282; overflow:hidden;
+  background:#081310; font:500 clamp(14px,min(1.5vw,2.25dvh),25px)/1.46 var(--mincho);
+}
+#castDialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr) }
+.sheetHead { display:flex; align-items:center; gap:1em; border-bottom:var(--rule); padding:.4em 0 }
+#castHeading { display:flex; align-items:center; flex:1; color:var(--paper); font:600 1.85em/1.25 var(--mincho); letter-spacing:.06em; gap:1em }
+#castHeading::after { content:""; height:1px; background:linear-gradient(90deg,transparent,#a18959); flex:1 }
+#castDialog button { font:inherit; padding:0; border:none; border-radius:0; background:none; box-shadow:none; min-height:0 }
+#castDialog button:hover { color:var(--gold) }
+#castDialog #castClose { border-left:var(--rule); font:normal 1.8em/1 Arial; padding:0 .25em 0 .75em }
+.sheetBody { display:grid; grid-template-columns:38% 62%; overflow:hidden }
+#castGrid { overflow:auto; display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(8,minmax(60px,1fr)); gap:.3em .45em; padding:.68em 1em .2em .18em; border-right:var(--rule) }
+#castGrid button { display:grid; grid-template-rows:1fr auto; justify-items:center; font-size:.76em; line-height:1.25; border-radius:.55em; padding:.1em; font-weight:600 }
+#castGrid button[aria-pressed=true] { box-shadow:0 0 0 2px #ffd163; color:#ffe59b }
+#castGrid .portraitCrop { width:100%; height:100%; border:1px solid #806d4f; border-radius:.5em; position:relative; max-width:12.3dvh }
+#castGrid .character-portrait { position:absolute; width:110%; top:50%; transform:translateY(-44%) }
+#castPage,#castGrid { scrollbar-width:thin; scrollbar-color:#a3864e transparent; overscroll-behavior:contain }
+#castPage { padding:.85em .3em .5em 1.45em; overflow:auto; text-wrap:pretty }
+#castPage p { margin:0 }
+#castPage h3 { font:600 2.38em/1.2 var(--mincho); color:var(--paper); justify-content:start; gap:.6em; margin-bottom:.32em; flex-wrap:wrap }
+#castPage h3 small { color:var(--gold); font-size:.49em; padding-left:1em; border-left:var(--rule); white-space:nowrap }
+.sheetBio { display:flex; align-items:center; gap:1.35em }
+.sheetBio .portraitCrop { width:28%; flex:none; aspect-ratio:1; border:var(--rule); border-radius:.55em }
+#castPage section { padding-top:.55em; margin-top:.75em; border-top:var(--rule) }
+#castPage h4 { font:600 1.34em/1.25 var(--mincho); margin:0 0 .2em; letter-spacing:.07em }
+#castPage section p { font-size:.97em }
+#castPage section:last-child h4 { padding-bottom:.25em; border-bottom:var(--rule) }
+.sheetWins { font:normal 1.52em/1.25 Georgia,var(--mincho); margin-bottom:.1em }
+.sheetBar { display:grid; align-items:center; grid-template-columns:8em 1fr 4em; gap:.3em; font-variant-numeric:tabular-nums; line-height:1.6 }
+.sheetBar span+span { text-align:right; font-family:Georgia,serif }
+.sheetBar span:nth-child(2) { height:.72em; border:1px solid #8b7951a6; background:#1a2520 }
+.sheetBar i { display:block; height:100%; background:linear-gradient(105deg,#f4d689,#c09a4e) }
+#castPage details { font:400 .75em/1.6 system-ui,sans-serif; margin-top:.6em }
+#castPage summary { color:var(--gold); margin-bottom:.35em }
+@media (max-aspect-ratio:13/10) {
+  #castDialog { width:95vw; height:92dvh }
+  .sheetBody { grid-template-columns:34% 66% }
+  #castGrid .portraitCrop { aspect-ratio:1/1; height:auto; align-self:center }
+  #castGrid button { grid-template-rows:1fr auto }
+}
+@media (max-aspect-ratio:1/1), (max-width:720px) {
+  #scene.reverse::before { left:50% }
+  #scene.reverse::after { left:0 }
+  #ginApp:not(.inRoom) header h1 { display:none }
+  #ginApp:not(.inRoom) header { justify-content:center }
+  #ginApp:not(.inRoom) nav { width:100%; justify-content:space-between }
+  nav button,nav label { padding-inline:1.1vw }
+  #scene.castScene .exchange,#scene.castScene:lang(en) .exchange { width:100%; padding:0 2vw; font-size:clamp(12px,3.45vw,2.15dvh); gap:0 }
+  #scene.castScene #portraits { height:63%; mask:linear-gradient(#000 80%,transparent) }
+  #portraits .portraitCrop,#portraits .portraitCrop+.portraitCrop { width:50%; mask:none }
+  #portraits .character-portrait { width:111% }
+
+  .clientArt .character-portrait { width:200% }
+  .listing #entries { max-height:63dvh }
+  #castDialog { width:96vw; height:95dvh; padding:0 3.2vw 1.5dvh; font-size:clamp(14px,3.9vw,19px) }
+  .sheetHead { gap:.65em }
+  #castHeading { font-size:1.28em; letter-spacing:0; gap:.25em }
+  #castDialog #castClose { padding-left:.43em }
+  .sheetBody { grid-template-columns:100%; grid-template-rows:auto 1fr }
+  #castGrid { grid-auto-flow:column; grid-template-rows:1fr; grid-template-columns:none; grid-auto-columns:4.55em; gap:.45em; padding:.62em .22em; border-right:0; border-bottom:var(--rule) }
+  #castGrid .portraitCrop { aspect-ratio:1.22; height:auto }
+  #castPage { padding:.8em .16em }
+  #castPage h3 { font-size:1.65em; gap:.25em }
+  #castPage h3 small { font-size:.55em; padding-left:.45em }
+  .sheetBio { gap:.8em }
+  .sheetBio .portraitCrop { width:26% }
+  #castPage h4 { font-size:1.15em }
+  .sheetBar { grid-template-columns:7em 1fr 3.4em }
+  #castPage details { font-size:.83em }
+}
+@media (max-width:380px) {
+  #ginApp:not(.inRoom) nav button { padding-inline:1.1vw }
+  #castHeading { font-size:1.14em }
+  .sheetHead { gap:.35em }
+}
+@media (max-height:580px) and (min-aspect-ratio:13/10) {
+  #ginApp.inRoom { grid-template-rows:32px 1fr }
+  #lounge { font-size:clamp(10px,2.8dvh,14px); padding:1dvh 0 }
+  #scene.reverse::before { left:0 }
+  #scene.castScene .exchange,#scene.castScene:lang(en) .exchange { width:48%; font-size:min(1.9vw,3.15dvh); padding:0; gap:.55dvh }
+  #scene.castScene #portraits { height:100%; mask:none }
+  #portraits .portraitCrop,#portraits .portraitCrop+.portraitCrop { width:25% }
+
+  #castDialog { width:95vw; height:95dvh; font-size:14px }
+  .sheetBody { grid-template-columns:37% 63%; grid-template-rows:1fr }
+  #castGrid { grid-auto-flow:row; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(8,5.1em); border-right:var(--rule); padding-right:.75em }
+  #castGrid .portraitCrop { aspect-ratio:1; height:auto; max-width:4.1em }
+  #castPage { padding-left:1em }
+  .listing #entries { max-height:53dvh }
+}

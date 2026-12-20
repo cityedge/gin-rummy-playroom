@@ -1,0 +1,28 @@
+{
+  "name": "gin-rummy-playroom",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build-standalone.mjs",
+    "build:book": "node scripts/build-character-book.mjs",
+    "test:ui": "npm run test:daida && npm run test:entry && node tests/ui/play-records.cjs && node tests/ui/rankings.cjs && node tests/ui/guide.cjs",
+    "test:entry": "node tests/ui/entry.cjs",
+    "test:daida": "npm run build && node tests/ui/preview.cjs && node tests/ui/club.cjs && node tests/ui/daida.cjs && node tests/ui/daida-sheets.cjs && node tests/ui/daida-collection.cjs",
+    "test:rankings": "npm run build && node tests/ui/rankings.cjs",
+    "test:records": "npm run build && node tests/ui/play-records.cjs",
+    "test:guide": "npm run build && node tests/ui/guide.cjs",
+    "prepare:github": "node scripts/prepare-github.mjs",
+    "release": "node scripts/prepare-github.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "fflate": "0.8.2"
+  }
+}

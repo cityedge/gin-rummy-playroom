@@ -1,0 +1,324 @@
+[
+  {
+    "case": {
+      "schemaVersion": "decision-case.1",
+      "rulesVersion": "v4-25-100.1",
+      "id": "fb2e3c407508261ec82716b103af98a92b3eead0b976437c44a0e5070818287d",
+      "observation": {
+        "player": 0,
+        "phase": "draw",
+        "ownHand": [
+          17,
+          13,
+          19,
+          36,
+          21,
+          6,
+          33,
+          43,
+          20,
+          45
+        ],
+        "opponentCardCount": 10,
+        "topDiscard": 31,
+        "discardPile": [
+          51,
+          31
+        ],
+        "stockCount": 30,
+        "publicHistory": [
+          {
+            "type": "roundStart",
+            "round": 5,
+            "dealer": 1,
+            "upcard": 20
+          },
+          {
+            "type": "draw",
+            "player": 0,
+            "source": "discard",
+            "cardId": 20
+          },
+          {
+            "type": "discard",
+            "player": 0,
+            "cardId": 9,
+            "knock": false,
+            "drewThenDiscarded": false,
+            "drawSource": "discard"
+          },
+          {
+            "type": "draw",
+            "player": 1,
+            "source": "discard",
+            "cardId": 9
+          },
+          {
+            "type": "discard",
+            "player": 1,
+            "cardId": 45,
+            "knock": false,
+            "drewThenDiscarded": false,
+            "drawSource": "discard"
+          },
+          {
+            "type": "draw",
+            "player": 0,
+            "source": "discard",
+            "cardId": 45
+          },
+          {
+            "type": "discard",
+            "player": 0,
+            "cardId": 51,
+            "knock": false,
+            "drewThenDiscarded": false,
+            "drawSource": "discard"
+          },
+          {
+            "type": "draw",
+            "player": 1,
+            "source": "stock"
+          },
+          {
+            "type": "discard",
+            "player": 1,
+            "cardId": 31,
+            "knock": false,
+            "drewThenDiscarded": false,
+            "drawSource": "stock"
+          }
+        ],
+        "knownOpponentCards": [
+          9
+        ],
+        "opponentPickupHistory": [
+          9
+        ],
+        "scores": [
+          30,
+          33
+        ],
+        "dealer": 1,
+        "round": 5,
+        "turns": 4,
+        "forceStock": false,
+        "rulesVersion": "v4-25-100.1"
+      },
+      "legalActions": [
+        {
+          "type": "draw",
+          "source": "stock"
+        },
+        {
+          "type": "draw",
+          "source": "discard"
+        }
+      ],
+      "origin": {
+        "kind": "self-play",
+        "source": 0,
+        "seed": "[\"[\\\"20261030\\\",\\\"suite-source\\\",0]\",\"development\",2]",
+        "match": 4,
+        "decision": 135,
+        "player": 0,
+        "sourcePolicy": "baseline-v4"
+      }
+    },
+    "definition": {
+      "family": "preference",
+      "id": "preference-certainty",
+      "preferences": {
+        "uncertaintyWeight": 0.8
+      }
+    }
+  },
+  {
+    "case": {
+      "schemaVersion": "decision-case.1",
+      "rulesVersion": "v4-25-100.1",
+      "id": "845d0fc07c1b11a60cc8f8848009439289e71bde13c9a24d7e2b1aa4386ed2f3",
+      "observation": {
+        "player": 1,
+        "phase": "draw",
+        "ownHand": [
+          3,
+          42,
+          16,
+          41,
+          39,
+          31,
+          21,
+          47,
+          34,
+          7
+        ],
+        "opponentCardCount": 10,
+        "topDiscard": 18,
+        "discardPile": [
+          12,
+          38,
+          23,
+          49,
+          18
+        ],
+        "stockCount": 27,
+        "publicHistory": [
+          {
+            "type": "roundStart",
+            "round": 4,
+            "dealer": 0,
+            "upcard": 21
+          },
+          {
+            "type": "draw",
+            "player": 1,
+            "source": "discard",
+            "cardId": 21
+          },
+          {
+            "type": "discard",
+            "player": 1,
+            "cardId": 12,
+            "knock": false,
+            "drewThenDiscarded": false,
+            "drawSource": "discard"
+          },
+          {
+            "type": "draw",
+            "player": 0,
+            "source": "stock"
+          },
+          {
+            "type": "discard",
+            "player": 0,
+            "cardId": 38,
+            "knock": false,
+            "drewThenDiscarded": false,
+            "drawSource": "stock"
+          },
+          {
+            "type": "draw",
+            "player": 1,
+            "source": "stock"
+          },
+          {
+            "type": "discard",
+            "player": 1,
+            "cardId": 7,
+            "knock": false,
+            "drewThenDiscarded": false,
+            "drawSource": "stock"
+          },
+          {
+            "type": "draw",
+            "player": 0,
+            "source": "discard",
+            "cardId": 7
+          },
+          {
+            "type": "discard",
+            "player": 0,
+            "cardId": 34,
+            "knock": false,
+            "drewThenDiscarded": false,
+            "drawSource": "discard"
+          },
+          {
+            "type": "draw",
+            "player": 1,
+            "source": "discard",
+            "cardId": 34
+          },
+          {
+            "type": "discard",
+            "player": 1,
+            "cardId": 23,
+            "knock": false,
+            "drewThenDiscarded": false,
+            "drawSource": "discard"
+          },
+          {
+            "type": "draw",
+            "player": 0,
+            "source": "stock"
+          },
+          {
+            "type": "discard",
+            "player": 0,
+            "cardId": 7,
+            "knock": false,
+            "drewThenDiscarded": false,
+            "drawSource": "stock"
+          },
+          {
+            "type": "draw",
+            "player": 1,
+            "source": "discard",
+            "cardId": 7
+          },
+          {
+            "type": "discard",
+            "player": 1,
+            "cardId": 49,
+            "knock": false,
+            "drewThenDiscarded": false,
+            "drawSource": "discard"
+          },
+          {
+            "type": "draw",
+            "player": 0,
+            "source": "stock"
+          },
+          {
+            "type": "discard",
+            "player": 0,
+            "cardId": 18,
+            "knock": false,
+            "drewThenDiscarded": false,
+            "drawSource": "stock"
+          }
+        ],
+        "knownOpponentCards": [],
+        "opponentPickupHistory": [
+          7
+        ],
+        "scores": [
+          26,
+          11
+        ],
+        "dealer": 0,
+        "round": 4,
+        "turns": 8,
+        "forceStock": false,
+        "rulesVersion": "v4-25-100.1"
+      },
+      "legalActions": [
+        {
+          "type": "draw",
+          "source": "stock"
+        },
+        {
+          "type": "draw",
+          "source": "discard"
+        }
+      ],
+      "origin": {
+        "kind": "self-play",
+        "source": 4,
+        "seed": "[\"[\\\"20261030\\\",\\\"suite-source\\\",4]\",\"development\",1]",
+        "match": 3,
+        "decision": 109,
+        "player": 1,
+        "sourcePolicy": "preference-limited-certainty"
+      }
+    },
+    "definition": {
+      "family": "preference",
+      "id": "preference-miss-averse",
+      "preferences": {
+        "missAversion": 4
+      }
+    }
+  }
+]

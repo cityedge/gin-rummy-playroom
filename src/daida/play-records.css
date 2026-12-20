@@ -1,0 +1,117 @@
+#ginApp:not(.inRoom) #recordsBtn { display:none }
+#ginApp:not(.inRoom) #brand,#ginApp.inRoom #title { display:none }
+#ginApp.inRoom header h1 { white-space:nowrap; font:600 clamp(17px,1.62vw,26px)/1 Georgia,serif; letter-spacing:.015em }
+#brand small { display:inline; font:500 .59em/1 system-ui,sans-serif; color:#d1bf97; letter-spacing:.04em; margin-left:.38em }
+#ginApp.inRoom nav button { padding-inline:1.1vw; white-space:nowrap }
+.navShort { display:none }
+@media(max-width:760px) {
+  .navLong { display:none }
+  .navShort { display:inline }
+}
+@media (max-width:1050px) {
+  #ginApp.inRoom { grid-template-rows:auto 1fr }
+  #ginApp.inRoom header { flex-direction:column; padding-top:8px }
+  #ginApp.inRoom header h1 { display:flex; justify-content:center }
+  #ginApp.inRoom header nav { height:42px }
+  #ginApp.inRoom nav { width:100%; justify-content:space-between }
+  #ginApp.inRoom nav button:first-child::before { display:none }
+  #ginApp.inRoom nav button { padding-inline:.8vw }
+}
+@media (max-width:639px) {
+  #ginApp.inRoom nav button { padding-inline:.4vw }
+  #ginApp.inRoom header nav .guide-open span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+  #ginApp.inRoom header nav .guide-open svg { display:block; width:1.6em; height:1.6em }
+  #ginApp.inRoom header nav .guide-open { justify-content:center; min-width:2.6em; white-space:normal }
+  #ginApp.inRoom nav,#ginApp.inRoom nav:lang(en) { font-size:clamp(11px,3.36vw,16px) }
+}
+#recordsPanel {
+  width:min(96vw,980px); max-width:97vw; max-height:95dvh; height:min(95dvh,730px);
+  padding:0; font-size:clamp(14px,1.95dvh,17px); font-variant-numeric:tabular-nums;
+  background:linear-gradient(150deg,#153c32,#081e19 70%); --rule:1px solid #cba66859;
+}
+#recordsPanel[open] { display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; overflow:hidden }
+#recordsPanel .boardHead { border-bottom:var(--rule) }
+#recordsPanel .boardHead h2 { margin-right:auto }
+#recordsPanel #recordsClose { font-size:1.7em; line-height:1.4; min-width:1.6em; padding:0; border:0 }
+#recordsNav { display:flex; border-bottom:var(--rule) }
+#recordsNav button { flex:1; font-weight:600; padding:.72em .1em; border-bottom:3px solid transparent }
+#recordsNav [aria-pressed=true] { background:linear-gradient(transparent,#dbbd6726); color:var(--gold); border-color:var(--gold) }
+#recordsContent { overflow:auto; padding:1.4em; overscroll-behavior:contain }
+#recordsMessage:not(:empty) { background:#0003; padding:1em; text-align:center; color:var(--gold); border-top:var(--rule) }
+.mapLayout { display:grid; grid-template-columns:minmax(0,1fr) 30%; gap:1.6em }
+.mapArea { display:flex; flex-direction:column; min-width:0 }
+.mapKey { display:flex; flex-wrap:wrap; align-items:center; gap:.75em; font-size:.92em }
+.mapKey span { display:inline-flex; align-items:center; gap:.3em }
+.mapKey i,#stylePlot button { border-radius:50%; background:#8fdccd; width:var(--dot); height:var(--dot); padding:0; display:block; box-sizing:border-box }
+.mapTop,.mapBottom { font-size:.94em; color:#eee1c2 }
+.mapTop { margin:1em 0 1.56em }
+.mapBottom { margin-top:2.65em; text-align:center }
+#stylePlot {
+  position:relative; margin:0 1.35em 0 3.7em; flex:1; min-height:clamp(244px,46dvh,395px);
+  background:radial-gradient(ellipse at center,#0e4336,#0b3029 76%); isolation:isolate;
+}
+#stylePlot .tickY,#stylePlot .tickX { position:absolute; background:#b0ccaf38; font:500 .82em/1 system-ui,sans-serif; color:#d6d9cc; white-space:nowrap }
+#stylePlot .tickY { bottom:var(--pos); width:100%; height:1px }
+#stylePlot .tickX { left:var(--pos); height:100%; width:1px }
+#stylePlot .tickY span { position:absolute; right:100%; translate:-1.35em -50% }
+#stylePlot .tickX span { position:absolute; top:100%; translate:-50% 1.4em }
+@media (max-width:500px) { #stylePlot .crowded { display:none } }
+#stylePlot button { position:absolute; transform:translate(-50%,50%); background:#8fefdcbb; border:1px solid #1b6157; box-shadow:none }
+#stylePlot [data-dot=you] { z-index:1; background:var(--gold); border-color:#735224; box-shadow:0 0 9px #ffc55988 }
+#stylePlot [data-dot=you].noKnockData { background:transparent; border:2px dashed var(--gold) }
+#stylePlot [aria-pressed=true] { outline:2px solid #fff6da; outline-offset:3px; z-index:2 }
+#stylePlot button:hover,#stylePlot button:focus-visible { filter:brightness(1.2); outline:2px dashed var(--paper); outline-offset:2px; z-index:3 }
+#stylePlot .dotName {
+  position:absolute; font:600 12px/1.22 var(--mincho); pointer-events:none; white-space:nowrap;
+  background:#0b2923e6; color:#d5e7df; border-radius:3px; padding:1px 4px;
+}
+#stylePlot .emphasis { color:var(--gold) }
+.mapInfo { border-left:var(--rule); padding-left:1.35em; min-width:0 }
+#mapPicker { display:block; background:#102c25; width:100%; border:1px solid var(--line); border-radius:.42em; padding:.4em .6em; color:var(--paper) }
+.mapPlayer { display:flex; align-items:center; gap:.96em; margin-top:1em }
+.mapPlayer .portraitCrop,.mapSelf { width:5.2em; flex:none; aspect-ratio:1; border:1px solid var(--line); border-radius:.55em }
+.mapSelf { background:radial-gradient(#26604d,#071914); display:grid; place-items:center; color:var(--gold); font:normal 3.3em/1 Georgia; width:1.58em }
+.mapPlayer b { display:block; font:700 1.46em/1.5 var(--mincho); color:var(--gold) }
+.mapPlayer small { color:var(--paper) }
+.mapPlayer button[data-sheet]:not(.portraitCrop),.mapPeers button { text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:.28em; padding:.34em 0 }
+#recordsContent dl { margin:.84em 0 }
+#recordsContent dl div { display:flex; align-items:center; gap:.7em; justify-content:space-between; padding:.4em 0; border-bottom:var(--rule) }
+#recordsContent dd { margin:0; white-space:nowrap; color:var(--gold); font-weight:700 }
+#mapFocus p,.mapPeers,.mapNote { font-size:.95em; margin:.72em 0 0; line-height:1.55 }
+.mapPeers { border-top:var(--rule); padding-top:.75em }
+.mapPeers b { color:var(--gold) }
+.mapPeers>div { display:flex; gap:1em; flex-wrap:wrap }
+#recordsPanel .mapNote { margin:1.15em 0 0; color:#d2cfbf; font-size:.9em }
+.myStyle,.eraseOptions { max-width:43em; margin:0 auto }
+#recordsPanel h3 { font-size:1.36em }
+.myStyle p { margin:.75em 0 }
+#recordsContent .myStyle dl div { padding:.85em 0 }
+.myStyle dd small { margin-right:1.4em; color:#d6d4ca; font-weight:500 }
+.myStyle dd b { display:inline-block; min-width:5em; text-align:right }
+.eraseOptions { display:grid; gap:1em }
+.eraseOptions button { text-align:left; border:var(--rule); padding:1.12em 1.36em; background:#0002; border-radius:.65em }
+.eraseOptions button b { display:block; color:var(--gold); font-size:1.13em; margin-bottom:.35em }
+.eraseOptions button[data-erase=all] b { color:#ffaba2 }
+#confirmErase { font-size:clamp(14px,2dvh,17px); width:min(93vw,32em); max-height:95dvh }
+#confirmErase h2 { font-size:1.4em }
+#eraseText div { border-block:1px solid #bb99535c; color:var(--gold); padding:.8em 0 }
+#confirmErase .previewActions { background:none; padding:0 }
+#doErase { background:#7c3026; border-color:#eb9781 }
+@media (max-width:720px) {
+  #recordsPanel { font-size:clamp(12px,3.45vw,15px) }
+  #recordsPanel .boardHead { padding:.6em .8em }
+  #recordsContent { padding:.95em }
+  .mapLayout { display:block }
+  .mapInfo { border:none; padding:1em 0 0 }
+  #stylePlot { min-height:clamp(198px,28dvh,320px); margin-inline:3.75em 1.6em }
+  #stylePlot .dotName { font-size:11px }
+  #recordsPanel { height:94dvh }
+  #mapFocus { display:grid; grid-template-columns:45% 1fr; gap:.6em; align-items:center }
+  .mapPlayer { font-size:.8em; margin:0; gap:.65em }
+  #mapFocus p { grid-column:1/-1; margin:0 }
+  #mapFocus dl div { padding:.15em 0 }
+  .mapKey { gap:.53em; font-size:.88em }
+  .mapKey i,#stylePlot button { width:max(7px,calc(var(--dot)*.83)); height:max(7px,calc(var(--dot)*.83)) }
+  .myStyle dd small { display:block; margin:0; text-align:right }
+  .mapPeers button { padding:.65em .15em }
+}

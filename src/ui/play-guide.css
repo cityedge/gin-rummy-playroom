@@ -1,0 +1,145 @@
+.guide-open {
+  display:inline-flex; gap:.45em; align-items:center; justify-content:center;
+  white-space:nowrap; flex:none;
+}
+.guide-open svg,.guide-head svg { width:1.26em; height:1.26em; flex:none }
+.guide-open:lang(ja) .en,.guide-open:lang(en) .ja { display:none }
+.picker-header .guide-open { margin-left:auto }
+.picker-header .guide-open+button { flex:none }
+[data-daida] .guide-open,button#requestGoal { color:var(--gold) }
+button#requestGoal,.offer .goal {
+  text-decoration:underline dotted #edce8eaa;
+  text-underline-offset:.22em;
+}
+button#requestGoal:hover,.offer .goal:hover { color:#ffe4a4; text-decoration-style:solid }
+.offer .goal { gap:.45em; padding-inline:0; letter-spacing:0 }
+.offer .goal span {
+  display:inline-grid; place-items:center; flex:none; border:1px solid;
+  width:1.3em; height:1.3em; border-radius:50%;
+  font:700 1em/1 Georgia,serif; color:var(--gold);
+}
+#playGuide {
+  --accent:#f5d48e; --guide-rule:#98805075; --text:#fff6e1;
+  --face:var(--mincho,Georgia,serif);
+  color:var(--text); background:#0b1915; width:min(670px,94vw);
+  height:min(715px,90dvh); max-height:94dvh; max-width:96vw;
+  padding:0; margin:auto; box-sizing:border-box; border:1px solid #b49959;
+  box-shadow:0 12px 64px #000b; border-radius:14px;
+  font:400 15px/1.74 system-ui,"Yu Gothic",sans-serif;
+  overflow:hidden; text-align:left;
+}
+body:not([data-daida]) #playGuide {
+  --accent:#9acbfc; --text:#edf4ff; --guide-rule:#41536b;
+  --face:system-ui,sans-serif; background:#101c2a; border-color:#49607b;
+}
+#playGuide[open] { display:grid; grid-template-rows:auto auto minmax(0,1fr) }
+#playGuide::backdrop { background:#020805bc; backdrop-filter:blur(4px) }
+body:has(#playGuide[open]) { overflow:hidden }
+#playGuide button {
+  background:transparent; border:none; border-radius:0; padding:0; color:inherit;
+  font:inherit; cursor:pointer; box-shadow:none; touch-action:manipulation;
+}
+#playGuide button:focus-visible { outline:2px solid var(--accent); outline-offset:-3px }
+#playGuide button:hover { color:var(--accent) }
+.guide-head {
+  display:flex; align-items:center; padding:11px 22px 5px 28px;
+  font-size:19px; gap:12px; color:var(--accent);
+}
+#guideTitle { color:inherit; font:600 23px/1.25 var(--face); margin:0; letter-spacing:.04em }
+#playGuide #guideClose { margin-left:auto; width:42px; height:42px; color:var(--text); font:400 28px/1 system-ui }
+.guide-pages { display:flex; padding-inline:16px; border-bottom:1px solid var(--guide-rule) }
+#playGuide .guide-pages button {
+  flex:1; min-height:46px; border-bottom:3px solid transparent;
+  font-size:15px; font-weight:600; letter-spacing:.02em;
+}
+#playGuide .guide-pages button[aria-pressed=true] { color:var(--accent); border-color:currentColor }
+#guideText {
+  overflow:auto; overscroll-behavior:contain; scrollbar-color:var(--guide-rule) transparent;
+  padding:22px 30px 28px; min-height:0;
+}
+#guideText:focus { outline-offset:-3px }
+#guideText h3,#guideText h4,#guideText dt {
+  display:block; color:var(--accent); font:600 19px/1.5 var(--face); margin:1.25em 0 .33em;
+}
+#guideText h4,#guideText dt { font-size:17px }
+#guideText h3:first-child,#guideText dl,#guideText dt,#guideText dd { margin:0 }
+#guideText p { margin:.55em 0 }
+#guideText ol { padding-left:1.48em; margin:.65em 0 0 }
+#guideText li { padding-left:.18em; margin-bottom:.6em }
+#guideText li::marker,#guideText strong { color:var(--accent); font-weight:700 }
+#guideText dl>div { padding-block:15px; border-bottom:1px solid var(--guide-rule) }
+#guideText dl>div:first-child { padding-top:0 }
+#guideText dl>div:last-child { border:0 }
+#guideText dd { margin-top:.25em }
+#guideText .guide-note { border-left:2px solid var(--accent); padding:7px 14px; margin:1em 0 0; background:#f6efda0a }
+.guide-examples {
+  display:flex; justify-content:space-around; margin:18px 0;
+  padding:16px 0; border-block:1px solid var(--guide-rule);
+}
+.guide-examples>div { flex:1; text-align:center; padding:0 5px; font-size:.9em; text-wrap:balance }
+.guide-examples>div+div { border-left:1px solid var(--guide-rule) }
+.guide-examples strong { display:block; font:600 17px var(--face); margin:7px 0 2px }
+.guide-cards { display:flex; gap:4px; justify-content:center }
+.guide-cards span {
+  font:700 20px/1 Georgia,serif; letter-spacing:-.03em; color:#172229;
+  background:#fff8e8; box-shadow:0 2px 4px #0006; border-radius:4px;
+  display:grid; place-items:center; width:2.25em; height:2.96em;
+}
+.guide-cards .red { color:#b72a33 }
+.guide-links { display:flex; gap:8px; flex-wrap:wrap; margin:.8em 0 1em }
+#playGuide .guide-links button { border:1px solid var(--guide-rule); border-radius:6px; padding:7px 12px; font-size:14px }
+#playGuide .guide-links button[aria-pressed=true] { color:var(--accent); border-color:currentColor }
+@media(max-width:780px) {
+  .guide-open .ja,.guide-open .en { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .picker-header .guide-open { padding:9px 10px }
+  .top-actions .guide-open { padding-inline:9px }
+  #ginApp header nav .guide-open { min-width:34px }
+  #ginApp.inRoom nav .guide-open .ja,#ginApp.inRoom nav .guide-open .en { position:static; width:auto; height:auto; clip-path:none }
+  #ginApp.inRoom nav .guide-open svg { display:none }
+}
+@media(min-width:640px) and (max-width:900px) {
+  #ginApp.inRoom header h1 { font-size:2.6vw; white-space:nowrap }
+  #ginApp.inRoom nav { font-size:min(1.92vw,15px); letter-spacing:0 }
+  #ginApp.inRoom nav button { padding-inline:1vw; white-space:nowrap }
+}
+@media(max-width:639px) {
+  #ginApp.inRoom header h1 { display:none }
+  #ginApp.inRoom nav { width:100%; justify-content:space-between }
+  #ginApp.inRoom nav button:first-child::before { display:none }
+  #ginApp.inRoom nav button { padding-inline:.56vw }
+  #ginApp.inRoom nav { font-size:clamp(10px,3vw,16px) }
+  #ginApp.inRoom nav:lang(en) { font-size:clamp(10px,2.96vw,16px) }
+  #playGuide { width:96vw; height:94dvh; font-size:14px; line-height:1.65 }
+  .guide-head { padding:6px 9px 0 16px; gap:8px }
+  #guideTitle { font-size:20px }
+  .guide-pages { padding-inline:5px }
+  #playGuide .guide-pages button { flex:auto; font-size:clamp(11px,3.15vw,15px); min-height:42px }
+  #guideText { padding:16px 16px 24px }
+  #guideText h3 { font-size:17px }
+  .guide-cards span { font-size:clamp(14px,4vw,20px) }
+  .guide-examples { margin:14px 0; padding:14px 0 }
+  .guide-examples>div { padding:0 3px; font-size:.88em }
+  #playGuide .guide-links button { font-size:13px; padding:8px }
+  .picker-header { gap:7px }
+  .picker-header>div { flex:1 }
+  .picker-header h2 { text-wrap:balance }
+  .picker-header .guide-open+button { padding-inline:9px }
+}
+@media(max-width:510px) {
+  .picker-header { display:grid; grid-template-columns:1fr auto auto; align-items:center; padding-block:8px 12px }
+  .picker-header>div { display:contents }
+  .picker-header .eyebrow { grid-column:1; grid-row:1; margin:0 }
+  .picker-header button { grid-row:1 }
+  .picker-header h2,.picker-header p:last-child { grid-column:1/-1; margin:0 }
+  .picker-header .guide-open .ja,.picker-header .guide-open .en { position:static; width:auto; height:auto; clip-path:none }
+  .picker-header .guide-open { font-size:11px }
+  .picker-header .guide-open svg { display:none }
+}
+@media(max-width:360px) {
+  .picker-header .eyebrow { font-size:8px; letter-spacing:.05em }
+}
+@media(max-height:490px) {
+  .guide-head { padding-top:0; padding-bottom:0 }
+  #playGuide .guide-pages button { min-height:36px }
+  #guideText { padding-top:12px }
+}

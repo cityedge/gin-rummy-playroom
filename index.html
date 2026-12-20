@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gin Rummy Playroom v1.0.0</title>
+<link rel="stylesheet" href="./src/daida/table.css">
+<link rel="stylesheet" href="./src/daida/room.css">
+<link rel="stylesheet" href="./src/ui/play-guide.css">
+<link rel="stylesheet" href="./src/daida/rankings.css">
+<link rel="stylesheet" href="./src/daida/play-records.css">
+</head>
+<body data-daida>
+<main id="ginApp" class="inRoom">
+  <header>
+    <h1>
+      <svg viewBox="0 0 55 36" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.5" fill="#0c100f">
+          <rect x="7" y="8" width="17" height="25" rx="2" transform="rotate(-25 16 21)"/>
+          <rect x="14" y="5" width="17" height="25" rx="2" transform="rotate(-11 22 17)"/>
+          <rect x="22" y="4" width="17" height="25" rx="2" transform="rotate(6 30 17)"/>
+          <rect x="30" y="6" width="17" height="25" rx="2" transform="rotate(22 38 18)"/>
+        </g>
+        <path d="M13 17l-2 3-2-3 2-3zm5-7 2 3-2 3-2-3zm9-3 2 3-2 3-2-3zm10 7 4 5-3 5-3-5z" fill="currentColor"/>
+      </svg>
+      <span id="brand">Gin Rummy Playroom <small>v1.0.0</small></span>
+      <span id="title"></span>
+    </h1>
+    <nav>
+      <button id="castBtn"></button>
+      <button id="rivalsBtn"></button>
+      <button id="collectionBtn"></button>
+      <button id="recordsBtn" aria-haspopup="dialog"></button>
+      <button id="leaveBtn"></button>
+      <label><span id="speedLabel"></span><select id="speed" aria-labelledby="speedLabel">
+        <option value="1">1×</option><option value="2">2×</option><option value="3">3×</option>
+      </select></label>
+      <button id="historyBtn"></button>
+      <button id="langBtn"></button>
+      <button id="restartBtn"></button>
+    </nav>
+  </header>
+  <section id="lounge" aria-labelledby="roomHeading">
+    <div class="roomBody">
+      <button id="rankingSheet" aria-haspopup="dialog"></button>
+      <div class="clubHeading"><h2 id="roomHeading" tabindex="-1"></h2><button id="matchProgress"></button></div>
+      <p id="subtitle"></p>
+      <div id="invites"></div>
+      <div class="clubHeading" id="jobHeading"><h2 id="jobTitle"></h2><button id="jobProgress"></button></div>
+      <div id="offers"></div>
+      <div id="entries"></div>
+      <button id="progress"></button>
+    </div>
+  </section>
+  <div id="storageNotice" role="status" hidden></div>
+  <section id="scene">
+    <div id="portraits" aria-hidden="true"></div>
+    <div class="exchange" aria-live="polite" aria-atomic="true">
+      <div><b id="speaker0" class="sota"></b><div id="line0"></div></div>
+      <div><b id="speaker1" class="yukino"></b><div id="line1"></div></div>
+    </div>
+  </section>
+  <section class="scores">
+    <div><button id="youName"></button><strong id="youScore"></strong></div>
+    <div id="roundLabel"></div>
+    <div><strong id="aiScore"></strong><button id="aiName"></button></div>
+  </section>
+  <section id="playTable">
+    <div class="hand" id="oppCards"></div>
+    <div class="center">
+      <div id="piles">
+        <div class="pile"><button id="stockBtn" aria-labelledby="stockLabel"></button><span id="stockLabel"></span></div>
+        <div class="pile"><button id="discardBtn" aria-labelledby="discardLabel"></button><span id="discardLabel"></span></div>
+        <div id="aiPassBanner" hidden></div>
+      </div>
+      <div id="showdownPanel" hidden aria-live="polite"></div>
+      <div id="summary" hidden></div>
+    </div>
+    <div class="hand" id="myCards"></div>
+  </section>
+  <footer>
+    <button id="hintBtn" hidden></button>
+    <div class="guidance" role="status"><div id="status"></div><div id="substatus"></div><div id="asideHint" hidden></div></div>
+    <div class="controls">
+      <button id="passBtn" hidden></button>
+      <button id="normalBtn" hidden></button>
+      <button id="knockBtn" class="gold" hidden></button>
+      <button id="advanceBtn" hidden></button>
+      <button id="nextBtn" class="gold" hidden></button>
+    </div>
+  </footer>
+</main>
+<div id="aiFocus" hidden aria-hidden="true"><span id="aiFocusLabel"></span></div>
+<dialog id="seatPreview" aria-labelledby="previewTitle">
+  <div class="previewHead">
+    <div><small id="previewKind"></small><h2 id="previewTitle"></h2></div>
+    <button id="previewClose" autofocus>×</button>
+  </div>
+  <div id="previewBody" tabindex="0"></div>
+  <div class="previewActions">
+    <button id="previewBack"></button>
+    <button id="previewPlay" class="gold"></button>
+  </div>
+</dialog>
+<dialog id="recordsPanel" aria-labelledby="recordsTitle">
+  <div class="boardHead"><h2 id="recordsTitle"></h2><button id="recordsLang"></button><button id="recordsClose" autofocus>×</button></div>
+  <div id="recordsNav"></div>
+  <div id="recordsContent" tabindex="0"></div>
+  <div id="recordsMessage" role="status"></div>
+</dialog>
+<dialog id="confirmErase" aria-labelledby="eraseTitle">
+  <h2 id="eraseTitle"></h2><div id="eraseText"></div>
+  <div class="previewActions"><button id="cancelErase" autofocus></button><button id="doErase"></button></div>
+</dialog>
+<dialog id="clubBoard" aria-labelledby="boardTitle">
+  <div class="boardHead"><button id="boardBack"></button><h2 id="boardTitle"></h2><button id="boardLang"></button></div>
+  <div id="boardStats"></div>
+  <div id="boardTabs"></div>
+  <div id="boardBody" tabindex="0"></div>
+  <div class="boardFoot"><span id="boardNotice" role="status"></span><button id="boardRules"></button></div>
+</dialog>
+<dialog id="castDialog" aria-labelledby="castHeading">
+  <div class="sheetHead"><h2 id="castHeading"></h2><button id="castLang"></button><button id="castClose" autofocus>×</button></div>
+  <div class="sheetBody">
+    <div id="castGrid"></div>
+    <div id="castPage" tabindex="0"></div>
+  </div>
+</dialog>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="dialogHead"><h2 id="dialogTitle"></h2><button id="closeBtn" autofocus>×</button></div>
+  <div id="journal" hidden>
+    <p id="context"></p>
+    <p id="scoringRule"></p>
+    <details id="beforeSeat"></details>
+    <div class="sort"><span id="sortTitle"></span><button id="sortRank"></button><button id="sortSuit"></button></div>
+    <div><span id="deadwood"></span> · <span id="legend"></span></div>
+    <div id="history"></div>
+    <details><summary id="logHeading"></summary><div id="log"></div></details>
+    <p id="foot"></p>
+  </div>
+  <div id="result" hidden></div>
+  <p id="prompt" hidden></p>
+  <div class="dialogActions">
+    <button id="cancelBtn"></button>
+    <button id="toRoom"></button>
+    <button id="toList"></button>
+    <button id="retryBtn" class="gold"></button>
+  </div>
+</dialog>
+<script id="club-entry">
+  if (location.protocol === 'file:') {
+    location.replace('./dist/gin_rummy.html' + location.search + location.hash);
+  } else {
+    import('./src/ui/app.mjs');
+  }
+</script>
+</body>
+</html>
