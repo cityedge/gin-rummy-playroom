@@ -1,4 +1,4 @@
-# Gin Rummy Playroom v1.0.1
+# Gin Rummy Playroom v1.1.0
 
 [日本語](README.md) · [Meet the cast (Japanese)](CHARACTER_SHEETS.md)
 
@@ -11,7 +11,7 @@ Sota leads 96–31. He’s just picked up the ace of clubs from Yukino’s disca
 
 ## Play online or offline
 
-Open [the game on GitHub Pages](https://cityedge.github.io/gin-rummy-playroom/), or download `gin-rummy-playroom-v1.0.1.zip` from [**Releases**](https://github.com/cityedge/gin-rummy-playroom/releases/tag/v1.0.1). For the current branch, use **Code → Download ZIP**. Extract the archive and open **`index.html`** in a browser. It opens the bundled **`dist/gin_rummy.html`** when launched locally. Select **EN** to switch to English.
+Open [the game on GitHub Pages](https://cityedge.github.io/gin-rummy-playroom/), or download the [**v1.1.0 ZIP**](https://github.com/cityedge/gin-rummy-playroom/releases/download/v1.1.0/gin-rummy-playroom-v1.1.0.zip). Earlier versions are available under [Releases](https://github.com/cityedge/gin-rummy-playroom/releases). Extract the archive and open **`index.html`** in a browser. It opens the bundled **`dist/gin_rummy.html`** when launched locally. Select **EN** to switch to English.
 
 To download just one file, visit [gin_rummy.html](dist/gin_rummy.html) and choose **Download raw file**.
 
@@ -21,11 +21,20 @@ Open **Play guide** before choosing a seat, or tap a request’s underlined goal
 
 | In the lounge | What to play |
 | --- | --- |
+| Chalkboard on the right | Open the **Free Table** for lessons, random matches and impromptu requests. |
 | Four opponents | Choose **Play** for a match to 100. |
 | Three requests | Choose **Take the seat** to step into a game in progress. |
 | Notice on the left | Open **Club League** to compete as yourself against all 32 regulars. Start in 33rd place and choose one of three nearby rivals each week. |
 
 Only league games affect your standing. After your match, 30 regulars play 15 more matches and one sits out. Recent results carry more weight. Take first place and see how long you can defend it. Pause a match and return to the notice to resume.
+
+## Free Table
+
+- **Learn to play** with Sota and Yukino. Choose **Start here** to see how to count a ten-card hand, or pick any of six lessons. Follow the notes and live deadwood total at the table. Use **Basics** to review the example and the labeled buttons to reveal hands and scores at your own pace. In lesson 4, rewind the same hand to compare knocking with waiting.
+- **Random match** pairs you with one of the 32 regulars for a single round or a race to 100. Play a fresh deal against the same opponent or switch to someone else.
+- **Impromptu stand-in** offers a hand from a newly simulated game between two regulars. Review the goal before accepting or draw another. Compare your first discard and result with the client’s, then retry from the same position.
+
+Your time here leaves results, collections, standings, play style and future dialogue unchanged. Leaving the table discards the session. Any paused league match remains available from the standings notice.
 
 ## Your turn
 

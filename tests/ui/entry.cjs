@@ -47,6 +47,13 @@ const server=http.createServer(async(req,res)=>{
       if(offline)assert.ok(requests.every(url=>/^(file:|data:)/.test(url)));
       assert.equal(await page.locator('.invitation').count(),4);
       assert.equal(await page.locator('.offer').count(),3);
+      await page.click('#freeSign');
+      assert.equal(await page.locator('[data-lesson]').count(),6);
+      await page.click('#firstLesson');
+      await page.click('#introStart');
+      assert.equal(await page.locator('#myCards .lesson-target').count(),3);
+      await page.click('#leaveBtn');
+      await page.click('#toRoom');
       // The paper and both labels share one transform. Only the background is filtered.
       const sheet=page.locator('#rankingSheet');
       const checkSheet=async(angle,scale)=>{

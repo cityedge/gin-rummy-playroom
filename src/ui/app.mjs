@@ -40,7 +40,7 @@ function checkpoint(){
 function finishMatch(){daida.compare();}
 function showHint(){
  if(game.aiBusy||game.current!==0||!['opening','draw','discard'].includes(game.phase))return;
- displayedHint??=chooseHint(daida.client,observe(engineState,0),legalActions(engineState,0));
+ displayedHint??=daida.tutorial?.hint??chooseHint(daida.client,observe(engineState,0),legalActions(engineState,0));
  render();
 }
 function resetPresentation() {
@@ -73,10 +73,11 @@ function newMatch(){
 function play(action) {
  const legal=legalActions(engineState);
  if(!legal.some(a=>sameAction(a,action)))return null;
+ if(engineState.current===0 && daida.tutorial && !daida.tutorial.accept(action)){render();return null;}
  const humanObservation=engineState.current===0?observe(engineState,0):null;
  const previousScores=game.scores,previousDealer=game.dealer;
  const outcome=applyAction(engineState,engineState.current,action);
- if(humanObservation && daida.regular)tendencyTracker.record(humanObservation,legal,action,outcome.publicEvents);
+ if(humanObservation && daida.recordsTendencies)tendencyTracker.record(humanObservation,legal,action,outcome.publicEvents);
  daida.onAction(outcome.publicEvents, humanObservation && legal.some(a=>a.knock));
  engineState=outcome.state;syncGame();displayedHint=null;
  if(game.result?.kind==='tie')daida.onScore(game.result,game.scores);
@@ -117,11 +118,17 @@ function discardInternal(c,knock){
 }
 function chooseAi(){return policy.chooseAction(observe(engineState,1),legalActions(engineState,1),policyRng);}
 
-function selectCard(c){if(game.current!==0||game.phase!=='discard')return;if(game.selected===c){if(c!==game.lastPickup)discardInternal(c,false);return;}game.selected=c;render();}
+function selectCard(c){
+ if(daida.tutorial?.tap(c)){render();return;}
+ if(game.current!==0||game.phase!=='discard')return;
+ if(game.selected===c){if(c!==game.lastPickup)discardInternal(c,false);return;}
+ game.selected=c;render();
+}
 function scheduleShowdown(){
  clearUiTimer('show');
  if(game.phase!=='showdown'||game.aiBusy)return;
  const ticket=epoch,step=game.showdownStep;
+ if(daida.inLesson)return;
  queueUiTimer('show',()=>{if(ticket===epoch&&game.phase==='showdown'&&game.showdownStep===step)advanceShowdown();},[1350,3400,4200][step]);
 }
 function advanceShowdown(){
@@ -159,7 +166,7 @@ function renderShowdown(){
  if(step===0){
   const call=r.kind==='gin'?'GIN!':'KNOCK!';
   const title=locale==='ja'?(r.kind==='gin'?'ジン！':'ノック！'):call;
-  body=`<div class="stage-title impact">${title}</div><div class="stage-sub">${who}${t(r.kind==='gin'?'showGinIntro':'showIntro')}</div><div class="stage-narration">${t('showAuto')}</div>`;
+  body=`<div class="stage-title impact">${title}</div><div class="stage-sub">${who}${t(r.kind==='gin'?'showGinIntro':'showIntro')}</div><div class="stage-narration">${daida.inLesson?'':t('showAuto')}</div>`;
  }else if(step===1){
   body=`<div class="stage-title">${t('show1')} · ${who}</div><div class="stage-sub">${t('showReveal')}</div>${meldRows(m0.groups,m0.deadwood,null)}<div class="stage-score"><small>${t('showKnocker')} · ${t('showDeadwood')}</small><b>${r.knockDw} ${locale==='ja'?'点':'pts'}</b></div>`;
  }else if(step===2){
@@ -217,7 +224,7 @@ function aiDraw(from){
  });
 }
 function aiMove(){
- if(!game||game.aiBusy||game.current!==1||!['opening','draw','discard'].includes(game.phase))return;
+ if(!game||daida.finished||game.aiBusy||game.current!==1||!['opening','draw','discard'].includes(game.phase))return;
  if(game.phase==='opening'){
   const action=chooseAi();if(action.type==='draw')aiDraw(action.source);else aiPass();
  }else if(game.phase==='draw'){
@@ -236,7 +243,7 @@ function aiMove(){
 }
 function scheduleAI(){
  clearUiTimer('ai');
- if(!game||game.aiBusy||game.current!==1||!['opening','draw','discard'].includes(game.phase))return;
+ if(!game||daida.finished||game.aiBusy||game.current!==1||!['opening','draw','discard'].includes(game.phase))return;
  const ticket=epoch;
  queueUiTimer('ai',()=>{if(ticket===epoch)aiMove();},460);
 }
@@ -274,7 +281,7 @@ function setText(id,value){const node=$(id);if(node)node.textContent=value;}
 function render(){
  if(!game)return;
  const r=game.result,done=['roundEnd','matchEnd'].includes(game.phase),showing=game.phase==='showdown',atShow=showing||done&&r&&r.kind!=='tie',step=done?3:game.showdownStep;
- const human=game.current===0&&!showing&&!done&&!game.aiBusy;
+ const human=game.current===0&&!showing&&!done&&!game.aiBusy&&!daida.finished;
  setText('youScore',game.scores[0]);setText('aiScore',game.scores[1]);
  $('roundLabel').innerHTML=`${t('round').toUpperCase()} ${game.round}<br>${t('to100')}`;
  setText('restartBtn',t('new'));setText('stockLabel',t('stock'));setText('discardLabel',t('discard'));
@@ -289,7 +296,7 @@ function render(){
  const myGroups=showMe?(r.knocker===0?r.knockerLayout.groups:r.defender.groups):natural.groups;
  const myLaid=showMe&&r.knocker===1?new Set(r.defender.laid):new Set();
  const myMatched=new Set(myGroups.flatMap(g=>g.ids));
- const canSelect=human&&game.phase==='discard';
+ const canSelect=human&&(game.phase==='discard'||daida.findingMelds);
  $('myCards').innerHTML=me.map(c=>{
   const isDrawn=canSelect&&c===game.drawnCard;
   const eligible=canSelect;
@@ -312,7 +319,7 @@ function render(){
  setText('deadwood',t('dw')+' '+natural.points+(preview!==null?' → '+preview:'')+' '+(locale==='ja'?'点':'pts'));
  $('legend').innerHTML=locale==='ja'?'<span class="green">●</span> メルド　<span class="gold">●</span> 未完成札　<span style="color:#c3a3ff">●</span> レイオフ':'<span class="green">●</span> Meld　<span class="gold">●</span> Deadwood　<span style="color:#c3a3ff">●</span> Layoff';
  const stockAvailable=human&&game.phase==='draw'&&game.stock.length>2;
- const discardAvailable=human&&(game.phase==='opening'||game.phase==='draw'&&!game.forceStock);
+ const discardAvailable=human&&!daida.findingMelds&&(game.phase==='opening'||game.phase==='draw'&&!game.forceStock);
  $('stockBtn').disabled=!stockAvailable;$('discardBtn').disabled=!discardAvailable;
  $('stockBtn').classList.toggle('available',stockAvailable);$('discardBtn').classList.toggle('available',discardAvailable);
  $('stockBtn').innerHTML=game.stock.length?backHtml():'—';$('discardBtn').innerHTML=game.discard.length?cardHtml(game.discard.at(-1)):'—';
@@ -340,7 +347,7 @@ function render(){
  $('hintBtn').disabled=!human;
  const canDrop=human&&game.phase==='discard'&&game.selected!==null&&game.selected!==game.lastPickup;
  const canKnock=canDrop&&preview<=10;
- $('passBtn').hidden=!(human&&game.phase==='opening');
+ $('passBtn').hidden=!(human&&game.phase==='opening'&&(!daida.tutorial||daida.tutorial.hint?.type==='pass'));
  $('normalBtn').hidden=!(human&&game.phase==='discard');$('normalBtn').disabled=!canDrop;
  $('knockBtn').hidden=!(human&&game.phase==='discard');$('knockBtn').disabled=!canKnock;
  setText('knockBtn',canKnock&&preview===0?t('gin'):t('knock'));
@@ -350,7 +357,9 @@ function render(){
  if(done&&r&&r.kind==='tie')$('summary').innerHTML=`<strong>${t('tie')}</strong>`;
  renderShowdown();
  $('playTable').classList.toggle('advanceable',!game.aiBusy&&(showing||done));
- daida.render({locale,round:game.round,phase:game.phase,human,preview,canDrop,canKnock,
+ daida.render({locale,round:game.round,phase:game.phase,showdownStep:game.showdownStep,human,preview,canDrop,canKnock,
+  scores:game.scores,forceStock:game.forceStock,gin:r?.kind==='gin',
+  revealed:!game.aiBusy&&(done||showing&&step>=2)?r:null,
   selected:game.selected,stock:game.stock.length,hint:displayedHint,hand:game.hands[0],busy:game.aiBusy});
  displayAiCue();
  $('log').innerHTML=game.logs.map(x=>`<div class="entry">${locale==='ja'?x.ja:x.en}</div>`).join('');
@@ -375,10 +384,11 @@ $('discardBtn').addEventListener('click',()=>draw('discard'));
 $('passBtn').addEventListener('click',pass);
 $('normalBtn').addEventListener('click',()=>{if(game.selected!=null)discardInternal(game.selected,false);});
 $('knockBtn').addEventListener('click',()=>{if(game.selected!=null)discardInternal(game.selected,true);});
+// Lessons have dedicated controls so reading the notes never advances the hand.
 $('playTable').addEventListener('click',()=>{
- if(!game||game.aiBusy)return;
+ if(!game||game.aiBusy||daida.inLesson)return;
  if(game.phase==='showdown')advanceShowdown();
- else if(game.phase==='roundEnd'&&daida.finished)finishMatch();
+ else if(daida.finished)finishMatch();
  else if(game.phase==='roundEnd')deal();
  else if(game.phase==='matchEnd')finishMatch();
 },true);

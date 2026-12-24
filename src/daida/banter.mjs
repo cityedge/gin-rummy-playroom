@@ -1,4 +1,4 @@
-import { storyLines } from './voices.mjs';
+import { storyLines, pickupLine } from './voices.mjs';
 
 // The optional fifth item
 // puts the opponent first. Braces are filled from public events or revealed scores.
@@ -134,6 +134,12 @@ export function pairDialogue(request, attempt, label) {
   function onAction([event,decl], canKnock) {
     const me=event.player===0;
     if(event.type==='draw' && event.source==='discard' && turn>last) {
+      if(request.cast){
+        const [ja,en]=pickupLine(request.cast[event.player],label(event.cardId));
+        say(me?[ja,'その札、待ってた？',en,'Waiting for that one?']:
+          ['あ、拾われた！',ja,'There it goes!',en,true]);
+        return;
+      }
       play(me?'mine':'theirs',label(event.cardId),true);
       return;
     }
@@ -196,7 +202,7 @@ export function pairDialogue(request, attempt, label) {
   }
   function startRound(n) {
     round=n;turn=0;waits=0;seen.clear();
-    say(request.ending ? ['次の配札もお願い。','今度はどっちが先かな。','Stay for the next deal.','Who’ll call first this time?']:
+    say(request.ending||request.free ? ['次の配札もお願い。','今度はどっちが先かな。','Stay for the next deal.','Who’ll call first this time?']:
       ['まだ１点、残ってるわね。','まだまだ付き合うぞ。','Still one point away.','I’m still here.']);
   }
   return {history,startRound,onAction,onScore,epilogue,get firstMove(){return firstMove;}};

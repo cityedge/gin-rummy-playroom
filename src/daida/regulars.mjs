@@ -345,11 +345,14 @@ export function callbackForRequest(request,[client,rival]) {
   return null;
 }
 
-export function matchDialogue(id,experience,label) {
-  const voice=voices[id],history=[];
+export function matchDialogue(id,experience,label,free=false) {
+  const voice=free&&id==='candidate-163'?
+    {3:['今日はペンを置きます。','Putting my pen down.'],4:['書き留めたくなる一手です。','What a memorable move.']}:voices[id],history=[];
   let round=1,seen=new Set(),turn=0;
   function say([ja,en]){history.push({round,ja,en});}
-  say(reunion(id,experience));
+  if(free&&id==='candidate-163')say(['今日は帳簿を閉じておきます。','The ledger stays closed today.']);
+  else if(free&&id==='candidate-144')say(['なあ、勝負しようぜ！','Up for a game?']);
+  else say(reunion(id,experience));
   const seenLines=new Map();
   function vary(key,lines) {
     const i=seenLines.get(key)??0;
@@ -383,7 +386,7 @@ export function matchDialogue(id,experience,label) {
     ]);
   }
   function onScore({kind,winner,points},scores,finish) {
-    if(kind==='tie')say(['山札は残り２枚。配り直そう。','Two cards left. Let’s deal again.']);
+    if(kind==='tie')say(finish?['山札は残り２枚。引き分けだね。','Two cards left. A draw.']:['山札は残り２枚。配り直そう。','Two cards left. Let’s deal again.']);
     else if(finish)say(finish.success?voice[4]:['今夜はこっちの勝ち。また打とう。','This one’s mine. Play again soon.']);
     else if(kind==='undercut')say(winner===1?['そのノック、待ってたよ。','I was waiting for that knock.']:['ああ、ノックを急ぎすぎた。','I called too soon.']);
     else say(winner===1?[`${points}点。いい手だった。`,`${points} points. A good hand.`]:[`${points}点も取られるとはね。`,`That cost me ${points} points.`]);

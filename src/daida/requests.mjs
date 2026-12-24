@@ -22,7 +22,8 @@ export const tables = deepFreeze([
   ['candidate-189','candidate-200'],
 ]);
 
-export function castFor({table,reverse}) {
+export function castFor({table,reverse,cast}) {
+  if(cast)return cast;
   return reverse ? [...tables[table]].reverse() : tables[table];
 }
 

@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gin Rummy Playroom v1.0.1</title>
+<title>Gin Rummy Playroom v1.1.0</title>
 <link rel="stylesheet" href="./src/daida/table.css">
 <link rel="stylesheet" href="./src/daida/room.css">
 <link rel="stylesheet" href="./src/ui/play-guide.css">
 <link rel="stylesheet" href="./src/daida/rankings.css">
 <link rel="stylesheet" href="./src/daida/play-records.css">
+<link rel="stylesheet" href="./src/daida/free-table.css">
 </head>
 <body data-daida>
 <main id="ginApp" class="inRoom">
@@ -23,7 +24,7 @@
         </g>
         <path d="M13 17l-2 3-2-3 2-3zm5-7 2 3-2 3-2-3zm9-3 2 3-2 3-2-3zm10 7 4 5-3 5-3-5z" fill="currentColor"/>
       </svg>
-      <span id="brand">Gin Rummy Playroom <small>v1.0.1</small></span>
+      <span id="brand">Gin Rummy Playroom <small>v1.1.0</small></span>
       <span id="title"></span>
     </h1>
     <nav>
@@ -42,6 +43,7 @@
   </header>
   <section id="lounge" aria-labelledby="roomHeading">
     <div class="roomBody">
+      <button id="freeSign" aria-haspopup="dialog"></button>
       <button id="rankingSheet" aria-haspopup="dialog"></button>
       <div class="clubHeading"><h2 id="roomHeading" tabindex="-1"></h2><button id="matchProgress"></button></div>
       <p id="subtitle"></p>
@@ -66,6 +68,15 @@
     <div><strong id="aiScore"></strong><button id="aiName"></button></div>
   </section>
   <section id="playTable">
+    <aside id="lessonNotes" hidden>
+      <div id="lessonRule">
+        <div><strong id="ruleHeading"></strong><button id="lessonBasics" aria-haspopup="dialog"></button></div>
+        <p id="ruleBody"></p>
+      </div>
+      <div id="lessonMath" aria-live="polite" aria-atomic="true">
+        <strong id="mathHeading"></strong><span id="mathDetail"></span><b id="mathTotal"></b>
+      </div>
+    </aside>
     <div class="hand" id="oppCards"></div>
     <div class="center">
       <div id="piles">
@@ -91,6 +102,16 @@
   </footer>
 </main>
 <div id="aiFocus" hidden aria-hidden="true"><span id="aiFocusLabel"></span></div>
+<dialog id="freeMenu" aria-labelledby="freeTitle">
+  <div class="boardHead"><button id="freeBack"></button><h2 id="freeTitle"></h2><button id="freeLang"></button></div>
+  <div id="freeNotice"></div>
+  <div id="freeBody"></div>
+</dialog>
+<dialog id="lessonIntro" aria-labelledby="introTitle">
+  <div class="boardHead"><button id="introBack"></button><h2 id="introTitle"></h2><button id="introLang"></button></div>
+  <div id="introBody"></div>
+  <button id="introStart" class="gold"></button>
+</dialog>
 <dialog id="seatPreview" aria-labelledby="previewTitle">
   <div class="previewHead">
     <div><small id="previewKind"></small><h2 id="previewTitle"></h2></div>
@@ -144,6 +165,7 @@
     <button id="cancelBtn"></button>
     <button id="toRoom"></button>
     <button id="toList"></button>
+    <button id="freeNext" hidden></button>
     <button id="retryBtn" class="gold"></button>
   </div>
 </dialog>

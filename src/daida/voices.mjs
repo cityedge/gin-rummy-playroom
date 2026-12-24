@@ -191,7 +191,14 @@ export function pickupLine(id,card) {
 
 export function storyLines(request) {
   const [client]=castFor(request);
-  const [wait,pace,pickup,call]=exchanges[client];
+  // Archived replies are voiced by a specific rival. A pick-up table can
+  // pair anyone, so let the actual players supply their own pickup lines.
+  const [wait,pace,pickup,call]=request.free?[
+    ['見送るんだね。','次はこっちの番。','Holding back?','My turn, then.'],
+    ['どちらが先に動くかな。','待つのも手だよ。','Who will call first?','Waiting is a move, too.'],
+    ['その{c}、欲しかった！','やっぱりそこか。','Just the {c} I wanted!','I thought so.'],
+    ['今だ！','手を見せて。','Now!','Let’s see your hand.']
+  ]:exchanges[client];
   const {knocks,knockOpportunities}=ROSTER.find(e=>e.definition.id===client).play;
   const impatient=knocks/knockOpportunities>.8;
   return {

@@ -1,0 +1,233 @@
+/* A small chalkboard opposite the standings notice. */
+#freeSign {
+  position:absolute; z-index:1; top:4.65em; left:calc(93% + .65em); width:9.15em; height:6.25em;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.3em;
+  transform:rotate(4deg); transition:transform .2s; will-change:transform;
+  color:#faf5dd; background:radial-gradient(ellipse at 50% 80%,#285042,#112f2c);
+  border:.23em ridge #ab743f; outline:1px solid #422510; border-radius:.2em;
+  box-shadow:0 .4em .5em #000a,inset 0 0 .5em #0009; text-shadow:0 1px 1px #0006;
+}
+#freeSign::before { content:'♠　♡　♣　♢'; font:bold .86em/1 Georgia,serif; color:#f1cea1 }
+#freeSign b { font:800 1.02em/1.6 var(--mincho); border-bottom:1px dashed #ffe4b7 }
+#freeSign span { font:600 .88em/1.38 var(--mincho); color:#bcecd9 }
+#freeSign:hover,#freeSign:focus-visible { transform:rotate(1deg) scale(1.05); outline-color:var(--gold) }
+.listing #freeSign { display:none }
+@media(max-aspect-ratio:7/4),(max-width:1100px) {
+  #freeSign { top:-.55em; left:auto; right:1%; width:8.75em; height:5.1em; gap:.18em }
+  #lounge:not(.listing) #matchProgress { position:static; font-size:.87em }
+  #rankingSheet+.clubHeading { align-content:center }
+  #rankingSheet+.clubHeading h2::before,#rankingSheet+.clubHeading h2::after { width:1.7em }
+  #lounge:not(.listing) { padding-top:max(2.4dvh,1.65em) }
+}
+@media(max-width:900px) {
+  #freeSign { top:.25em; right:0 }
+  #rankingSheet+.clubHeading h2::before,#rankingSheet+.clubHeading h2::after { display:none }
+}
+@media(max-width:639px) {
+  #lounge:not(.listing) .roomBody { padding-top:6.4em }
+  #rankingSheet+.clubHeading { width:100% }
+  #lounge:not(.listing) .clubHeading:first-of-type { min-height:0 }
+  #rankingSheet { left:6% }
+  #freeSign { right:6%; width:10.7em; height:5.35em }
+  #freeSign b { font-size:1.19em }
+  #freeSign span { font-size:.98em }
+}
+
+#freeMenu {
+  --edge:1px solid #bba16c60; padding:0; width:min(96vw,52em); max-width:97vw; max-height:95dvh;
+  background:radial-gradient(ellipse at top,#204d40,#0a211d 68%); font-size:clamp(14px,2dvh,18px);
+}
+#freeBody { display:grid; grid-template-columns:repeat(2,1fr); gap:1em; padding:1.2em 1.3em }
+#freeBody section {
+  padding:1.25em; border:var(--edge); border-radius:.75em; background:#06161288;
+  display:flex; flex-direction:column; align-items:stretch;
+}
+#freeBody h3 { font-size:1.32em; line-height:1.4; letter-spacing:.04em }
+#freeBody p { line-height:1.65; font-size:.94em; margin:.4em 0 1.2em; color:#e4dcc9 }
+#freeBody button {
+  border:1px solid #c4a975a3; background:#214d41; border-radius:.44em; min-height:2.95em;
+  padding:.65em .72em; font-size:.93em; font-weight:600;
+}
+#freeBody button.gold { background:linear-gradient(#ffe6a5,#d9a34f); color:#241706 }
+#freeBody .lessons {
+  grid-column:1/-1; display:grid; align-items:center; grid-template-columns:auto 1fr auto; gap:1em;
+  background:linear-gradient(110deg,#50301659,#06161277),radial-gradient(ellipse at top left,#38584a,#142c25);
+}
+#freeBody .lessons p { margin-bottom:0 }
+.tutors { display:flex }
+#freeBody .portraitCrop { width:5.3em; aspect-ratio:1; border-radius:50%; border:2px solid #b79967; background:#272119 }
+.tutors .portraitCrop+.portraitCrop { margin-left:-1.08em; margin-top:.5em }
+.chapters { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,1fr); gap:.5em }
+#freeBody .chapters button { text-align:left; background:#081e19a3; border-color:#bda6726b; padding:.6em }
+.chapters i { font:italic bold 1.13em/1.2 Georgia,serif; color:#eac685; margin-right:.58em }
+.freeChoices { display:flex; gap:.6em; margin-top:auto }
+.freeChoices button { flex:1 }
+#freeNotice { padding:.7em 1em; text-align:center; color:#c3e8d6; font-size:.9em; background:#0003; border-bottom:var(--edge) }
+#freeBody .freePreview { grid-column:1/-1; align-items:center; gap:.7em; text-align:center }
+.freePreview .freeChoices { width:min(100%,28em); margin-top:1em }
+.freePair { display:flex; gap:1em; align-items:center }
+.freePair>div { display:grid; gap:.22em; justify-items:center }
+.freePair strong { font-size:1.45em; white-space:nowrap }
+#freeBody .freePreview p { margin:0 }
+#freeBody #freeGoal { background:transparent; border:0; color:var(--gold); text-decoration:underline; text-underline-offset:.32em }
+#ginApp.guided .lesson-target:not(.card-slot),#ginApp.guided .lesson-target .card {
+  outline:3px solid #a3ffdf; outline-offset:2px; box-shadow:0 0 1.15em #49ffd6,0 0 5px 2px #082b26;
+}
+#ginApp.guided .lesson-target .card { outline-offset:-3px; background:#dbffea; outline-color:#1cbd88 }
+.guided #playTable:has(.lesson-target) .pile button.available:not(.lesson-target) { box-shadow:none }
+#ginApp.freePlay #roundLabel span { color:#bcecd9 }
+#dialog .dialogActions #freeNext { background:linear-gradient(#ffe6a5,#d9a34f); color:#241706 }
+#dialog .dialogActions #freeNext:not([hidden])+#retryBtn { background:#17332c; color:var(--paper) }
+@media(max-width:639px) {
+  #freeBody { grid-template-columns:1fr; padding:.68em; gap:.56em }
+  #freeBody section { padding:.8em }
+  #freeBody .lessons { grid-template-columns:auto 1fr; gap:.7em }
+  #freeBody .lessons .portraitCrop { width:3.6em }
+  #firstLesson { grid-column:1/-1 }
+  .chapters { grid-template-columns:repeat(2,1fr); gap:.36em }
+  #freeBody .chapters button { font-size:.86em; padding:.6em .28em; min-height:3.3em }
+  .chapters i { margin-right:.32em }
+  #freeBody p { margin-bottom:.52em; line-height:1.48 }
+  #freeMenu .boardHead button { min-width:3em; padding:.5em }
+  #freeMenu .boardHead h2:lang(en) { font-size:1.1em }
+  #freeBody .freePair { gap:.7em }
+  #freeBody .freePair .portraitCrop { width:4.4em }
+  #freeNotice { padding:.52em .2em; font-size:.85em }
+  .freePlay .controls:has(#nextBtn:not([hidden])) { grid-column:1/-1; justify-content:center }
+}
+
+/* The first hand, grouped exactly as it will be dealt. */
+#lessonIntro {
+  --edge:1px solid #d4ba7659; width:min(94vw,49em); max-width:97vw; max-height:96dvh;
+  padding:0; background:radial-gradient(ellipse at top,#1f463a,#0b211c 73%);
+  font-size:clamp(14px,min(1.85dvh,1.65vw),19px); line-height:1.6;
+}
+#lessonIntro .boardHead { padding:.6em 1em; position:sticky; top:0; background:#0c211c; z-index:1 }
+#introTitle { font-size:1.32em; letter-spacing:.025em; text-align:center }
+#introBody { padding:1.15em 1.55em .4em }
+#introBody h3 { font-size:1.36em; letter-spacing:.025em; text-wrap:balance }
+#introBody p { margin:.4em 0 .68em }
+#introBody strong,#introBody h4 { color:var(--gold) }
+#introBody h4 { margin:1em 0 .55em; font-size:1em }
+.cardValues { display:flex; justify-content:space-evenly; padding:.44em .2em; background:#0003; border-block:var(--edge); color:#ffedc2 }
+.sampleHand { display:grid; grid-template-columns:1fr 1.1fr 1.12fr; gap:.65em; text-align:center }
+.sampleHand>div { display:grid; grid-template-rows:auto 1fr auto auto; padding:.64em .1em; border-radius:.54em; border:1px solid #91d6af61; background:#255a463d }
+.sampleHand>div:last-child { border-color:#e0ba657a; background:#5b401d47 }
+.sampleHand b { color:#a2efce; font:700 1.15em/1.5 var(--mincho) }
+.sampleHand>div:last-child b { color:#ffda92 }
+.sampleHand>div>span:first-of-type { font-size:.85em; text-wrap:balance }
+.sampleCards { display:flex; gap:.28em; justify-content:center; margin:.58em auto }
+.sampleCard { display:grid; place-items:center; font:700 1.4em/1 Georgia,serif; color:#20190d; background:linear-gradient(135deg,#fffdf1,#f5e6c8); width:1.72em; height:2.4em; padding:.1em 0; box-shadow:0 2px 4px #0006; border-radius:.18em }
+.sampleCard.red { color:#a8221b }
+.sampleCard i { font-style:normal }
+.sampleTotal { display:flex; justify-content:center; gap:1em; align-items:center; margin:.64em auto; color:#ffedc5 }
+.sampleTotal b { font-size:1.15em; color:var(--gold) }
+.introGoals { border-top:var(--edge); padding-top:.5em; display:grid; grid-template-columns:1fr 1fr; gap:1.6em }
+.introGoals b { display:block; font:700 1.12em/1.6 var(--mincho); color:#a2efce }
+#introStart { display:block; font-size:1.04em; padding:.64em 2.5em; margin:0 auto 1.1em; border-radius:.5em }
+@media(max-width:690px) {
+  #lessonIntro { font-size:clamp(13px,3.55vw,16px); line-height:1.52 }
+  #lessonIntro .boardHead { padding:.5em .55em; gap:.25em }
+  #lessonIntro .boardHead button { padding:.45em .55em; min-width:3.15em }
+  #introTitle { font-size:1.1em }
+  #introBody { padding:.9em .78em .4em }
+  #introBody h3 { font-size:1.13em }
+  .cardValues { font-size:.9em }
+  .sampleHand { gap:.36em; grid-template-columns:.95fr 1fr 1.15fr }
+  .sampleHand>div { padding:.35em .1em }
+  .sampleHand>div>span:first-of-type { line-height:1.36; padding:.12em .3em; font-size:.86em }
+  .sampleCards { gap:.12em; margin:.36em auto }
+  .sampleCard { font-size:min(3.54vw,1em) }
+  .sampleHand strong { font-size:.9em }
+  .sampleTotal { gap:.55em }
+  .sampleTotal b { font-size:1em }
+  .introGoals { display:block; padding:0 }
+  .introGoals b { font-size:1.06em }
+}
+
+/* Keep the explanation next to the actual hand, including during scoring. */
+.learning #playTable { grid-template-columns:26% minmax(0,1fr); --cw:min(5.94vw,10.8dvh); --gap:min(.48vw,.74dvh) }
+.learning #playTable>:is(.hand,.center) { grid-column:2 }
+.learning #oppCards { --cw:min(6.1vw,8.4dvh) }
+#lessonNotes {
+  grid-area:1/1/4/2; align-self:center; margin:0 0 0 1.55vw;
+  color:#fcf3dd; border:1px solid #c7ad76ad; border-radius:.7em;
+  background:linear-gradient(125deg,#0c2c24,#071c18); box-shadow:0 5px 15px #0004;
+  font:500 clamp(13px,min(1.23vw,2.25dvh),23px)/1.62 system-ui,sans-serif;
+}
+#lessonRule,#lessonMath { padding:1em 1.18em }
+#lessonRule>div { display:flex; gap:.32em; align-items:center; justify-content:space-between }
+#ruleHeading { color:var(--gold); font:700 1.18em/1.36 var(--mincho) }
+#lessonBasics { flex:none; font-size:.83em; color:#f9e3b4; padding:.28em .55em; border-radius:.36em; border:1px solid #c7ad7696 }
+#lessonBasics:hover { background:#ffd88a18 }
+#ruleBody { margin-top:.52em; text-wrap:pretty }
+#lessonMath { display:grid; gap:.3em; border-top:1px solid #c7ad7661; font-variant-numeric:tabular-nums }
+#mathHeading { color:#a3e5ce; font-size:.93em }
+#mathDetail { word-spacing:.22em; text-wrap:balance }
+#mathTotal { color:var(--gold); font-size:1.22em; line-height:1.34; text-wrap:balance }
+.learning #advanceBtn { background:#184737; border-color:#b0dbc5 }
+.learning #showdownPanel .stage-sub { display:none }
+.learning #showdownPanel .impact+.stage-sub { display:block }
+.learning .exchange { text-wrap:pretty; font-size:min(2vw,3.15dvh); gap:1.2dvh }
+@media(min-aspect-ratio:1/1) and (max-height:640px) {
+  .learning #playTable { grid-template-columns:29% minmax(0,1fr); --cw:min(5.7vw,9dvh); --gap:.45vw }
+  #lessonNotes { font-size:clamp(10px,min(1.49vw,2.85dvh),14px); line-height:1.36; margin-left:1vw }
+  #lessonRule,#lessonMath { padding:.52em .68em }
+  #ruleHeading { font-size:1.09em }
+  #ruleBody { margin-top:.32em }
+  #lessonMath { gap:.18em }
+  #mathTotal { font-size:1.08em }
+  #lessonBasics { padding:.24em .36em }
+  .learning #oppCards { --cw:min(5.75vw,7.1dvh) }
+  .learning #showdownPanel { padding-block:.1em; line-height:1.12 }
+  .learning #showdownPanel .stage-title:not(.impact) { font-size:1.22em; line-height:1.14 }
+  .learning #showdownPanel .label { line-height:1.08 }
+  .learning #showdownPanel .stage-score { line-height:1.12 }
+  .learning #myCards>*+*,.learning #oppCards .card:not(.back)+.card:not(.back) { margin-left:0 }
+  .learning .exchange { font-size:min(1.91vw,3.14dvh); gap:.5dvh }
+}
+@media(max-aspect-ratio:1/1), (max-width:720px) and (max-aspect-ratio:13/10) {
+  #ginApp.learning { grid-template-rows:max(36px,5dvh) 21% max(38px,5.5%) 1fr max(92px,12%); min-height:560px }
+  .learning #scene::before,.learning #scene::after { height:53%; background-size:260% auto }
+  .learning .exchange,.learning:lang(en) .exchange { font-size:clamp(12px,min(3.55vw,1.87dvh),17px); height:50%; line-height:1.26 }
+  .learning #playTable {
+    --gap:0; --cw:min(14.2vw,8.1dvh); grid-template-columns:minmax(0,1fr);
+    /* Anchor card rows so a changing explanation cannot move the second tap. */
+    grid-template-rows:minmax(0,1fr) 9.5dvh 15.8dvh 13.2dvh; padding:.6dvh 0 1.1dvh;
+  }
+  .learning #playTable>:is(.hand,.center) { grid-column:1 }
+  .learning #oppCards { --cw:min(10.8vw,5.9dvh) }
+  .learning #piles { --cw:min(16vw,6.72dvh) }
+  #lessonNotes { grid-area:1/1; margin:0 2vw; display:grid; grid-template-columns:58% 42%; font-size:clamp(12px,min(3.33vw,1.7dvh),17px); line-height:1.46; max-height:100%; overflow:auto }
+  #lessonRule,#lessonMath { padding:.55em .66em }
+  #ruleHeading { font-size:1.08em }
+  #ruleBody { margin-top:.28em }
+  #lessonBasics { font-size:.87em; padding:.2em .39em }
+  #lessonMath { gap:.3em; border-top:none; border-left:1px solid #c7ad7661; align-content:center }
+  #mathDetail { word-spacing:0 }
+  #mathTotal { font-size:1.05em }
+  .learning #myCards>*+* { margin-left:min(0px,calc(9.64vw - 1.1 * var(--cw))) }
+  .learning .controls { justify-self:end }
+  .learning .controls:has(#nextBtn:not([hidden])) { grid-column:1/-1; justify-self:center }
+}
+@media(max-height:740px) and (max-aspect-ratio:1/1) {
+  #ginApp.learning { grid-template-rows:36px 19% 38px 1fr 90px }
+  .learning #playTable { --cw:min(14.2vw,7.4dvh); grid-template-rows:minmax(0,1fr) 8.7dvh 15dvh 12.2dvh }
+  .learning #oppCards { --cw:min(10vw,5.36dvh) }
+  .learning #piles { --cw:5.7dvh }
+  #lessonNotes { font-size:12px; line-height:1.36 }
+  #lessonRule,#lessonMath { padding:.4em .52em }
+  #lessonMath { gap:.2em }
+  #lessonBasics { padding:.14em .36em }
+  .learning #piles .pile { gap:.55dvh }
+  .learning #scene::before,.learning #scene::after { height:49% }
+  .learning .exchange,.learning:lang(en) .exchange { height:55%; font-size:12px }
+}
+@media(max-height:615px) and (max-aspect-ratio:1/1) {
+  #ginApp.learning { grid-template-rows:34px 18% 37px 1fr 85px }
+  .learning #playTable { padding:.4dvh 0 .65dvh }
+  .learning .exchange,.learning:lang(en) .exchange { height:61%; line-height:1.18 }
+  .learning #showdownPanel .stage-narration { display:none }
+  .learning footer { padding-bottom:.5dvh }
+  .learning footer button { min-height:36px; font-size:12px }
+}

@@ -24,6 +24,7 @@ function guideContent(lang, club) {
     'Aは1点、2〜10は数字どおり、J・Q・Kは各10点。Aは最小で、A・2・3は作れますが、Q・K・Aにはできません。',
     'Aces count 1, number cards their value and J, Q, K each count 10. Aces are low. A–2–3 works, Q–K–A does not.');
   const basics = () => `
+    ${club?`<p class="guide-note">${t('初めてなら、部屋の右にある<strong>フリーテーブル</strong>へ。チュートリアルで札を動かしながら学べます。おまかせ対戦と即興代打も含め、この卓のプレイは記録されません。','New here? Open the <strong>Free Table</strong> on the right in the lounge. Try the hands-on tutorial, a random match or an impromptu request. Nothing at that table is recorded.')}</p>`:''}
     <h3>${t('組を作って、余った札を減らそう','Make melds and lower your deadwood')}</h3>
     <p>${t('2人でジョーカーを除く52枚を使い、手札は10枚ずつ。通常の対戦は何ラウンドか戦って、先に<strong>100点</strong>に届けば勝ちです。',
       'Two players get 10 cards each from a 52-card deck without jokers. In a full match, the first to reach <strong>100 points</strong> over one or more rounds wins.')}</p>

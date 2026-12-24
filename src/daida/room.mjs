@@ -98,10 +98,11 @@ export function createRoom(enter,sheets,showGoal) {
     app.classList.toggle('regular',!!regular);
     const scene=$('scene');
     scene.dataset.pair=regular?'solo':request.table;
-    lastPlayed=id;
+    if(!request.free)lastPlayed=id;
     scene.classList.toggle('reverse',!!request.reverse);
-    scene.classList.toggle('castScene',!!regular||request.table>=3);
-    $('portraits').innerHTML=regular?portrait(id):request.table>=3?castFor(request).map(portrait).join(''):'';
+    const portraits=!!request.cast||request.table>=3;
+    scene.classList.toggle('castScene',!!regular||portraits);
+    $('portraits').innerHTML=regular?portrait(id):portraits?castFor(request).map(portrait).join(''):'';
     enter(request);
     window.scrollTo(0,0);
   }

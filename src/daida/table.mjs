@@ -2,6 +2,10 @@ import { caseDeck, replayOriginal, roundSummary, policiesFor, takeSeat } from '.
 import { goalLabel, evaluateRequest, castFor } from './requests.mjs';
 import { createSheets } from './sheets.mjs';
 import { createRoom } from './room.mjs';
+import { createFreeTable } from './free-table.mjs';
+import { improvStart, improvPolicy } from './free-play.mjs';
+import { createLesson, lessonStart, lessonSummary } from './lessons.mjs';
+import { renderLessonNotes } from './lesson-notes.mjs';
 import { createRankings } from './rankings.mjs';
 import { createPlayRecords } from './play-records.mjs';
 import { characterName } from '../ui/characters.mjs';
@@ -22,11 +26,12 @@ function put(id, text) {
 
 export function createDaida({ pauseUi, resumeUi, changeLanguage, showGoal, retry, leave, label, strings, tracker }) {
   const dialog = $('dialog');
-  let locale = 'ja', dialogue, round, outcomes, original, handoff;
+  let locale = 'ja', dialogue, round, outcomes, original, handoff, tutorial;
   const tr = (ja, en) => locale === 'ja' ? ja : en;
   let request, moves, finish, attempts=new Map(), seed, opponent, memoryExchange;
   const sheets=createSheets({pauseUi,resumeUi,changeLanguage});
   const room=createRoom(selected=>{request=selected;retry();},sheets,showGoal);
+  const free=createFreeTable({seat:room.seat,changeLanguage,showGoal,pauseUi,resumeUi,label});
   const board=createRankings({enter:room.seat,sheets,experience:room.experience,guide:()=>showGoal('league'),
     onSettled:()=>records.refresh()});
   const records=createPlayRecords({room,board,tracker,sheets,changeLanguage,clearAttempts:()=>attempts.clear()});
@@ -38,16 +43,18 @@ export function createDaida({ pauseUi, resumeUi, changeLanguage, showGoal, retry
     $(id).onclick=()=>sheets(request.regular?request.id:castFor(request)[p]);
   });
   const wordsByLang=structuredClone(strings);
-  const description=()=>request.regular ? tr(name(1)+'と100点先取','First to 100 against '+name(1))
+  const description=()=>request.lesson ? tr(...request.title)
+    :request.length==='round'?tr(name(1)+'と一局','One round against '+name(1))
+    :request.regular ? tr(name(1)+'と100点先取','First to 100 against '+name(1))
     :tr(...request.title)+'　·　'+goalLabel(request.goal,locale);
-  const deck=n=>request.regular?shuffle(stream(seed,'deck',n)):caseDeck(n,request);
+  const deck=n=>request.regular||request.free?shuffle(stream(seed,'deck',n)):caseDeck(n,request);
 
   function startMatch() {
     seed=request.seed??Array.from(crypto.getRandomValues(new Uint32Array(2))).join('-');
     const saved=request.active;
     const state=saved?.state??dealRound(createMatch(Math.floor(stream(seed,'dealer')()*2)),deck(1));
     opponent=policyFromDefinition(ROSTER.find(e=>e.definition.id===request.id).definition);
-    dialogue=matchDialogue(request.id,room.experience(request.id),label);
+    dialogue=matchDialogue(request.id,request.free?{}:room.experience(request.id),label,!!request.free);
     if(request.official){
       if(saved)dialogue.history.splice(0,1,...saved.history);
       else dialogue.history[0]={round:1,ja:request.line[0],en:request.line[1]};
@@ -60,18 +67,27 @@ export function createDaida({ pauseUi, resumeUi, changeLanguage, showGoal, retry
 
   function start() {
     $('castBtn').onclick=()=>sheets(request.regular?request.id:castFor(request)[0]);
-    const replay = request.regular?startMatch():takeSeat(request);
+    tutorial=request.lesson<6?createLesson(request):null;
+    $('ginApp').classList.toggle('freePlay',!!request.free);
+    $('ginApp').classList.toggle('guided',!!tutorial);
+    $('ginApp').classList.toggle('learning',!!request.lesson);
+    $('lessonNotes').hidden=!request.lesson;
+    seed=request.seed;
+    const replay = request.regular?startMatch():request.lesson?lessonStart(request):
+      request.free==='improv'?improvStart(request):takeSeat(request);
     for (const [lang,words] of Object.entries(wordsByLang)) {
       for (const key of Object.keys(words)) strings[lang][key]=words[key].replaceAll('コンピューター',name(1,lang)).replaceAll('Computer',name(1,lang));
       strings[lang].drop=lang==='ja'?'捨てる':'Discard';
     }
     moves=0;finish=null;original=null;memoryExchange=null;
     if(!request.regular){
-      opponent=policiesFor(request)[1];
-      const attempt=attempts.get(request.id)??0;
-      dialogue = createDialogue(label,request,attempt);
-      attempts.set(request.id,attempt+1);
-      memoryExchange=callbackForRequest(request,castFor(request).map(room.experience));
+      opponent=tutorial?.teacher??(request.cast?improvPolicy(request,1):policiesFor(request)[1]);
+      const attempt=request.free?0:attempts.get(request.id)??0;
+      dialogue = tutorial??createDialogue(label,request,attempt);
+      if(!request.free){
+        attempts.set(request.id,attempt+1);
+        memoryExchange=callbackForRequest(request,castFor(request).map(room.experience));
+      }
     }
     round = replay.state.round;
     outcomes = [];
@@ -93,7 +109,12 @@ export function createDaida({ pauseUi, resumeUi, changeLanguage, showGoal, retry
   function onScore(result, scores) {
     if(finish)return;
     outcomes.push(roundSummary(round,result,scores));
-    if(request.official){
+    if(request.free){
+      if(request.free==='improv')finish=evaluateRequest(request,result,scores,moves);
+      else if(tutorial||request.length==='round'||Math.max(...scores)>=RULES.target)
+        finish={success:result.winner===0,scores,draw:result.kind==='tie'};
+      if(tutorial)return;
+    }else if(request.official){
       if(Math.max(...scores)>=100)finish={success:result.winner===0,scores};
     }else if(request.regular){
       if(Math.max(...scores)>=RULES.target)finish=room.finishMatch(request.id,scores);
@@ -141,19 +162,20 @@ export function createDaida({ pauseUi, resumeUi, changeLanguage, showGoal, retry
       put('line'+i, pair[locale][p]);
     }
     $('asideHint').hidden = !hint;
-    if (hint) put('asideHint',(request.regular?tr('ヒント　','Hint · '):name(0)+tr('の耳打ち　',' whispers · '))+whisper(hint,hand));
+    if (hint) put('asideHint',(request.regular||request.lesson?tr('ヒント　','Hint · '):name(0)+tr('の耳打ち　',' whispers · '))+whisper(hint,hand));
   }
 
   function render(view) {
     locale = view.locale;
     const { phase, human, stock, hint, selected, preview, canDrop, canKnock, busy } = view;
     put('leaveBtn',request.official?tr('中断','Pause'):tr('退席','Leave'));
-    put('title',request.official?tr('ランキング戦','Club League'):request.regular?tr('通常対戦','Match'):tr('代打屋','The Stand-In'));
+    put('title',request.lesson?tr('チュートリアル','Tutorial'):request.free==='improv'?tr('即興代打','Stand-in'):
+      request.free?tr('おまかせ対戦','Random match'):request.official?tr('ランキング戦','Club League'):request.regular?tr('通常対戦','Match'):tr('代打屋','The Stand-In'));
     $('restartBtn').hidden=!!request.official;
     put('speedLabel',tr('進行速度','Speed'));
     put('historyBtn',tr('会話履歴','History'));
     put('restartBtn','↺');
-    $('restartBtn').title = request.regular?tr('新しい配札で再戦','Rematch with a fresh deal'):tr('代打の場面からやり直す','Restart from the handoff');
+    $('restartBtn').title = request.lesson?tr('この課をやり直す','Restart lesson'):request.regular?tr('新しい配札で再戦','Rematch with a fresh deal'):tr('代打の場面からやり直す','Restart from the handoff');
     $('restartBtn').setAttribute('aria-label',$('restartBtn').title);
     $('youName').disabled=!!request.regular;
     $('youName').innerHTML = name(0)+(request.regular?'':tr('<span>（あなた）</span>',' <span>(you)</span>'));
@@ -165,20 +187,32 @@ export function createDaida({ pauseUi, resumeUi, changeLanguage, showGoal, retry
     $('castBtn').textContent=tr('人物','Cast');
     for(const id of ['castBtn','youName','aiName'])$(id).title=tr('キャラクターシート','Character sheets');
     if(request.regular)$('youName').removeAttribute('title');
-    const goal=goalLabel(request.regular?'match':request.goal,locale);
+    const goal=request.lesson?tr(...request.title):request.length==='round'?tr('一局勝負','One round'):goalLabel(request.regular?'match':request.goal,locale);
     const moveCount=request.goal==='five'?'　'+moves+'/5':'';
-    $('roundLabel').innerHTML = `<span>${tr('第'+view.round+'ラウンド','Round '+view.round)}${moveCount}</span>` +
-      (request.regular ? `<b id="requestGoal">${goal}</b>` : `<button id="requestGoal" aria-haspopup="dialog">${goal}</button>`);
-    if (!request.regular) $('requestGoal').onclick=event=>{event.stopPropagation();showGoal(request.goal);};
+    const stage=request.lesson?tr('第'+request.lesson+'課','Lesson '+request.lesson):request.free?'R'+view.round:tr('第'+view.round+'ラウンド','Round '+view.round);
+    const explain=!request.regular&&!request.lesson;
+    $('roundLabel').innerHTML = `<span>${request.free?tr('記録なし · ','No stats · '):''}${stage}${moveCount}</span>` +
+      (explain ? `<button id="requestGoal" aria-haspopup="dialog">${goal}</button>` : `<b id="requestGoal">${goal}</b>`);
+    if (explain) $('requestGoal').onclick=event=>{event.stopPropagation();showGoal(request.goal);};
     if(request.official)put('requestGoal',tr('公式戦　第'+request.week+'節','League · Week '+request.week));
     put('stockLabel',tr(`山札（残り${stock}）`, `Stock (${stock})`));
-    $('hintBtn').hidden = false;
-    put('hintBtn',request.regular?tr('ヒント','Hint'):tr(name(0)+'に聞く','Ask '+name(0)));
+    const coach=tutorial?.coaching(view);
+    if(coach?.complete)finish={success:true};
+    $('hintBtn').hidden = request.lesson===1;
+    put('hintBtn',request.regular||request.lesson?tr('ヒント','Hint'):tr(name(0)+'に聞く','Ask '+name(0)));
     $('hintBtn').setAttribute('aria-expanded',String(!!hint));
     speak(hint,view.hand);
     $('piles').hidden = !$('showdownPanel').hidden || !$('summary').hidden;
     $('nextBtn').hidden = busy || !['matchEnd','roundEnd'].includes(phase);
-    if (human && phase === 'discard') {
+    if(request.free && finish && !busy){
+      $('nextBtn').hidden=false;
+      for(const id of ['hintBtn','passBtn','normalBtn','knockBtn'])$(id).hidden=true;
+      $('playTable').classList.add('advanceable');
+      put('nextBtn',request.lesson?tr('まとめを読む','Review lesson'):tr('結果を見る','Results'));
+      put('status',freeResultTitle());
+      put('substatus',request.free==='improv'?tr('本人が続けた場合と比べてみましょう。','Compare your play with the client’s.'):
+        request.lesson===1?tr('組に入らない札の合計がデッドウッドです。','Loose cards count as deadwood.'):tr('この卓の結果は保存されません。','Nothing at this table is saved.'));
+    }else if (human && phase === 'discard') {
       if (selected == null) {
         put('status',tr('捨てるカードを１枚選んでください。','Choose a card to discard.'));
         put('substatus',tr('同じ札をもう一度押すと捨てます。残り10点以下ならノックできます。',
@@ -207,8 +241,39 @@ export function createDaida({ pauseUi, resumeUi, changeLanguage, showGoal, retry
       put('substatus',tr('テーブルを押すと次のラウンドへ進みます。','Tap the table for the next round.'));
     }
     $('ginApp').classList.toggle('hasHint',!!hint);
+    document.querySelectorAll('.lesson-target').forEach(el=>el.classList.remove('lesson-target'));
+    if(coach){
+      if(coach.target)document.querySelectorAll(coach.target).forEach(el=>el.classList.add('lesson-target'));
+      if(coach.info)put('status',tr(...coach.info));
+      if(request.lesson===1&&!finish)put('substatus',tutorial.step===2?
+        tr('金色の線が余り札。Ａは１点、２〜10は数字どおり、絵札は10点。','Gold lines mark loose cards. A = 1, 2–10 at face value, J/Q/K = 10.'):
+        tr('緑の線が組になった札。３枚以上で１組です。','Green lines mark melds. Each needs at least three cards.'));
+      if(phase==='discard'&&human){
+        const a=tutorial.hint;
+        if(selected===a?.cardId){
+          put('substatus',a.knock?tr('札をもう一度押すと続行です。今回は宣言しましょう。','A second tap plays on. This time, make the call.'):
+            tr('捨てたあとの残りは'+preview+'点です。','This leaves '+preview+' deadwood.'));
+        }else if(selected===null)put('substatus',tr('札を１回押すと、捨てたあとの残り点を確認できます。','Tap once to preview the deadwood after discarding.'));
+      }
+    }
+    if(request.lesson){
+      $('playTable').classList.remove('advanceable');
+      renderLessonNotes(request,view,tutorial?.step,label,!!finish);
+    }
   }
 
+  function freeResultTitle(){
+    if(tutorial)return request.lesson===4&&!request.rewind?tr('アンダーカット！','Undercut!'):tr(...request.title);
+    if(request.free==='improv')return finish.success?tr('代打成功','Mission complete'):tr('目標に届かず','Goal missed');
+    if(finish.draw)return tr('引き分け','Draw');
+    return finish.success?tr('あなたの勝利！','You win!'):tr(name(1)+'の勝利',name(1)+' wins');
+  }
+  function nextLabel(){
+    if(request.free==='improv')return tr('次の依頼を引く','Draw another');
+    if(request.regular)return tr('別の相手と遊ぶ','New opponent');
+    if(request.lesson===4&&!request.rewind)return tr('同じ手で待ってみる','Rewind and wait');
+    return request.lesson===6?tr('おまかせで一局','Play a random round'):tr('次の課へ','Next lesson');
+  }
   function open(panel,title) {
     if (dialog.open) return;
     pauseUi();
@@ -218,16 +283,19 @@ export function createDaida({ pauseUi, resumeUi, changeLanguage, showGoal, retry
     $('toRoom').hidden=panel!=='result'&&panel!=='leave';
     $('toList').hidden=$('toRoom').hidden||!!request.official;
     put('toRoom',tr('部屋へ','Room'));
-    put('toList',request.regular?tr('対戦相手リスト','Opponents'):tr('要請リスト','Request list'));
+    put('toList',request.free?tr('フリーテーブル','Free Table'):request.regular?tr('対戦相手リスト','Opponents'):tr('要請リスト','Request list'));
+    $('freeNext').hidden=!request.free||panel!=='result';
+    if(!$('freeNext').hidden)put('freeNext',nextLabel());
     $('closeBtn').setAttribute('aria-label',tr('閉じる','Close'));
     for (const id of ['journal','result','prompt']) $(id).hidden = id !== panel && !(id==='prompt' && panel==='leave');
     $('retryBtn').hidden = panel === 'journal'||panel==='leave';
-    put('retryBtn',request.regular?tr('新しい配札で再戦','Rematch'):tr('同じ局面からやり直す','Replay from the handoff'));
+    put('retryBtn',request.lesson?tr('もう一度','Try again'):request.free==='random'?tr('同じ相手と再戦','Rematch'):
+      request.regular?tr('新しい配札で再戦','Rematch'):tr('同じ局面からやり直す','Replay from the handoff'));
     dialog.showModal();
     dialog.scrollTop = 0;
   }
   function history() {
-    $('beforeSeat').hidden=!!request.regular;
+    $('beforeSeat').hidden=!!request.regular||!!request.lesson;
     put('context',description()+(request.regular?'':'　'+tr(...request.context)));
     put('scoringRule',request.regular?tr('勝利時のスコアは1,000＋最終点差×10。ヒントは何度でも無料です。',
       'Win score = 1,000 + 10 × final margin. Hints are free.'):tr('クリア時は1,000点に、交代後の得失点差×10と、捨て札が20枚より１枚少ないごとに５点を加算。助言は何度でも無料です。',
@@ -247,18 +315,31 @@ export function createDaida({ pauseUi, resumeUi, changeLanguage, showGoal, retry
       <div class="discards">${plays.join(' ')}</div>
       <p>${tr('拾った札','Pickups')}　${pickups.join(' · ')}</p>`;
     $('log').innerHTML = $('log').innerHTML.replaceAll('コンピューター',name(1)).replaceAll('Computer',name(1));
-    if (!$('log').childElementCount) put('log',request.regular?description():tr(name(0)+'からあなたに交代。','You took over for '+name(0)+'.'));
+    if (!$('log').childElementCount) put('log',request.regular||request.lesson?description():tr(name(0)+'からあなたに交代。','You took over for '+name(0)+'.'));
     if(request.official)put('scoringRule',tr('公式戦は100点先取です。ヒントは何度でも無料です。','First to 100. Hints are free and unlimited.'));
+    if(request.free)put('scoringRule',tr('フリーテーブルでのプレイは記録されません。','Play at the Free Table is never recorded.'));
     open('journal',tr('会話履歴','Conversation'));
   }
   function confirmRetry() {
     if(request.official)return;
-    if(request.regular && finish)return compare();
+    if((request.regular||request.free) && finish)return compare();
+    if(request.lesson){
+      put('prompt',description());
+      open('prompt',tr('ここからやり直しますか？','Restart this lesson?'));
+      return;
+    }
     put('prompt',description()+'　'+(request.regular?tr('今の試合を中断し、０点から始めますか？','End this game and start over from zero?'):tr('交代時の局面からやり直しますか？','Restart at the handoff?')));
     open('prompt',request.regular?tr('新しい配札で再戦','Rematch'):tr('席を引き継いだ場面へ','Return to the handoff'));
   }
   function compare() {
     if(!finish)return;
+    if(request.free && request.free!=='improv'){
+      const text=request.lesson?tr(...lessonSummary(request,finish.success)):dialogue.history.at(-1)[locale];
+      const heading=finish.scores?`${name(0)}　${finish.scores.join(' – ')}　${name(1)}`:tr('ここがポイント','Remember');
+      $('result').innerHTML=`<article><h3>${heading}</h3><p>${text}</p></article>`;
+      open('result',freeResultTitle());
+      return;
+    }
     if(request.official){
       board.complete(finish.scores);
       exit(false);
@@ -277,7 +358,7 @@ export function createDaida({ pauseUi, resumeUi, changeLanguage, showGoal, retry
       open('result',success?tr('あなたの勝利','You win'):tr(name(1)+'の勝利',name(1)+' wins'));
       return;
     }
-    original ??= replayOriginal(request);
+    original ??= request.original??replayOriginal(request);
     const move = dialogue.firstMove;
     const path = (heading, rows, card, knock) => {
       const scores = rows.at(-1).scores;
@@ -291,6 +372,15 @@ export function createDaida({ pauseUi, resumeUi, changeLanguage, showGoal, retry
     };
     const win = finish.success;
     const same = move.cardId === original.first.cardId && move.knock===original.first.knock;
+    if(request.free){
+      const [a,b]=dialogue.history.at(-1)[locale];
+      $('result').innerHTML=`<div class="record"><b>${description()}</b><span>${tr('本人が続けていたら？','What if the client had stayed?')}</span></div>`
+        +path(tr('あなた','You'),outcomes,move.cardId,move.knock)
+        +path(name(0),original.rounds,original.first.cardId,original.first.knock)
+        +`<div class="epilogue"><b class="sota">${name(0)}</b><span>${a}</span><b class="yukino">${name(1)}</b><span>${b}</span></div>`;
+      open('result',freeResultTitle());
+      return;
+    }
     const epilogue = request.id!=='four' ? dialogue.epilogue(win,same)[locale] : win
       ? [tr('俺が打ってたら、負けてたのか……。','I’d have lost if I’d stayed in…'),
          tr('今日いちばんの好判断ね。席を譲ったこと。','Giving up your seat was your best move all night.')]
@@ -325,6 +415,11 @@ export function createDaida({ pauseUi, resumeUi, changeLanguage, showGoal, retry
 
   $('leaveBtn').onclick=()=>{
     if(finish) return compare();
+    if(request.free){
+      put('prompt',tr('この卓の進行や結果は保存されません。','This game and its results won’t be saved.'));
+      open('leave',tr('席を離れますか？','Leave the table?'));
+      return;
+    }
     if(request.official){
       put('prompt',tr('ランキングシートから同じ試合を再開できます。','Resume this match from the standings notice.')+' '+board.notice());
       open('leave',tr('公式戦を中断しますか？','Pause league match?'));
@@ -337,23 +432,39 @@ export function createDaida({ pauseUi, resumeUi, changeLanguage, showGoal, retry
   function exit(list) {
     dialog.close();
     leave();
-    room.returnTo(list?(request.regular?'rivals':'jobs'):'',locale);
+    if(request.free){
+      $('ginApp').classList.remove('freePlay','guided','learning');
+      $('lessonNotes').hidden=true;
+      room.render(locale);
+      if(list)free.open();
+    }else room.returnTo(list?(request.regular?'rivals':'jobs'):'',locale);
+    free.update(locale);
     board.update(locale);
-    request=null;
+    records.update(locale);
+    request=tutorial=finish=null;
   }
+  $('freeNext').onclick=()=>{
+    const previous=request;
+    exit(false);
+    free.next(previous);
+  };
   $('toRoom').onclick=()=>exit(false);
   $('toList').onclick=()=>exit(true);
   return { start, startRound, onScore, render, compare, confirmRetry,
-    renderRoom(lang){locale=lang;room.render(lang);board.update(lang);records.update(lang);},
-    get regular(){return !!request?.regular;},
+    renderRoom(lang){locale=lang;room.render(lang);free.update(lang);board.update(lang);records.update(lang);},
+    get recordsTendencies(){return !!request?.regular&&!request.free;},
+    get tutorial(){return tutorial;},
+    get inLesson(){return !!request?.lesson;},
+    get findingMelds(){return request?.lesson===1;},
     checkpoint(snap){
       if(request?.official)board.checkpoint({...snap,rngCalls:calls,history:dialogue.history.slice(-64)});
     },
-    get client(){return request.regular?baselineV4:policiesFor(request)[0];},get opponent(){return opponent;},
+    get client(){return request.regular?baselineV4:request.cast?improvPolicy(request,0):policiesFor(request)[0];},get opponent(){return opponent;},
     deck, get finished(){return !!finish;},
     get outOfTurns(){return request.goal==='five' && moves>=5;},
     onAction(events,couldKnock) {
       if(events[0].player===0 && events[0].type==='discard') moves++;
+      if(tutorial)return;
       const count=dialogue.history.length;
       dialogue.onAction(events,couldKnock);
       // Leave the handoff and tactical replies on screen. Recall a prior

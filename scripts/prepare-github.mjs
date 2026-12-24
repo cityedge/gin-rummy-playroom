@@ -24,8 +24,8 @@ const batches = {
     ...files('assets/daida','back chiyo club felt room standings tsubaki','.png'),
     ...files('src/agents','counting-policy counting hand-evaluation hint policies preference-policy'),
     ...files('src/core','cards engine melds scoring'),
-    ...files('src/daida','banter case dialogue play-map play-records rankings records regulars requests room sheets stories table voices'),
-    ...files('src/daida','play-records rankings room table','.css'),
+    ...files('src/daida','banter case dialogue free-play free-table lesson-notes lessons play-map play-records rankings records regulars requests room sheets stories table voices'),
+    ...files('src/daida','free-table play-records rankings room table','.css'),
     ...files('src/evaluation','metrics play-tendencies'),
     ...files('src/league','club match standings'),
     ...files('src/simulation','batch random runner worker'),
@@ -35,9 +35,9 @@ const batches = {
   '02-development': [
     'package.json', 'package-lock.json',
     ...files('scripts','build-character-book build-standalone prepare-github serve'),
-    ...files('tests','club-league club core counting-ability counting daida hand-evaluation hints play-map play-tendencies preferences requests simulation standalone ui-roster','.test.mjs'),
+    ...files('tests','club-league club core counting-ability counting daida free-table hand-evaluation hints play-map play-tendencies preferences requests simulation standalone ui-roster','.test.mjs'),
     ...files('tests','helpers routes'),
-    ...files('tests/ui','club daida-collection daida-sheets daida entry guide play-records preview rankings runtime','.cjs'),
+    ...files('tests/ui','club daida-collection daida-sheets daida entry free-table guide play-records preview rankings runtime','.cjs'),
     ...files('tests/fixtures','counting-choice preference-draw-choices','.json')
   ]
 };
@@ -45,7 +45,7 @@ const batches = {
 const pkg = JSON.parse(readFileSync(from('package.json'), 'utf8'));
 const { version } = pkg;
 const commands = ['start','test','build','build:book','test:ui','test:entry','test:daida',
-  'test:rankings','test:records','test:guide','prepare:github','release'];
+  'test:rankings','test:records','test:guide','test:free','prepare:github','release'];
 pkg.scripts = Object.fromEntries(commands.map(key => {
   if (!pkg.scripts[key]) throw Error('Missing command: '+key);
   return [key, pkg.scripts[key]];
